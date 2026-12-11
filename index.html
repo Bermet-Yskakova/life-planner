@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Моя жизнь — планер</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<style>
+:root{
+  --bg:#fff8fa; --card:#ffffff; --p50:#fff3f7; --p100:#ffe4ee; --p200:#fbcadb; --p300:#f5a7c2; --p400:#ec82a8; --p500:#d8638d;
+  --text:#4b2f3b; --muted:#a3818f; --line:#f7dfe8; --green:#6fbf98; --red:#e0607a;
+  --shadow:0 8px 28px rgba(216,99,141,.08); --r:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;color:var(--text);background:var(--bg);
+  background-image:radial-gradient(circle at 0% 0%,#ffe3ee 0,transparent 38%),radial-gradient(circle at 100% 25%,#fff0f6 0,transparent 35%),radial-gradient(circle at 50% 100%,#fdeef4 0,transparent 40%);
+  background-attachment:fixed;min-height:100vh;font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .flower{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--p200),var(--p400));display:grid;place-items:center;font-size:24px;box-shadow:var(--shadow)}
+.logo h1{font-size:22px;margin:0;letter-spacing:.2px}
+.logo p{margin:2px 0 0;color:var(--muted);font-size:13px}
+nav{display:flex;gap:6px;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);padding:6px;border-radius:999px;box-shadow:var(--shadow);border:1px solid var(--line);position:sticky;top:10px;z-index:5;overflow-x:auto}
+nav button{border:0;background:transparent;padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;color:var(--muted);font-weight:600}
+nav button.active{background:linear-gradient(135deg,var(--p300),var(--p400));color:#fff;box-shadow:0 4px 14px rgba(236,130,168,.35)}
+nav button:not(.active):hover{background:var(--p50);color:var(--p500)}
+.view{display:none;animation:fade .25s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}.wrap{padding:14px 12px 50px}}
+.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.card h2{font-size:16px;margin:0 0 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h2 small{font-weight:500;color:var(--muted);font-size:12px}
+.stat .lbl{color:var(--muted);font-size:13px}
+.stat .val{font-size:26px;font-weight:700;margin-top:6px}
+.stat .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.pos{color:var(--green)} .neg{color:var(--red)}
+.mt{margin-top:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+input[type=text],input[type=number],input[type=date],select,textarea{border:1px solid var(--line);background:var(--p50);border-radius:12px;padding:10px 12px;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--p300);background:#fff;box-shadow:0 0 0 3px var(--p100)}
+textarea{width:100%;resize:vertical;min-height:70px}
+.btn{border:0;border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:600;background:linear-gradient(135deg,var(--p300),var(--p400));color:#fff;box-shadow:0 4px 14px rgba(236,130,168,.3);transition:transform .1s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:var(--p50);color:var(--p500);box-shadow:none;border:1px solid var(--line)}
+.btn.small{padding:6px 10px;font-size:13px}
+.icon-btn{border:0;background:transparent;cursor:pointer;width:32px;height:32px;border-radius:10px;color:var(--muted);font-size:15px}
+.icon-btn:hover{background:var(--p50);color:var(--p500)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px;color:var(--text)}
+.chip.active{background:var(--p100);border-color:var(--p300);color:var(--p500);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:12px;background:var(--p50);white-space:nowrap}
+.badge.over{background:#ffe1e7;color:var(--red);font-weight:600}
+.badge.soon{background:#fff1dc;color:#c58a2a}
+.empty{color:var(--muted);text-align:center;padding:22px 10px;font-size:14px}
+.bar{height:10px;border-radius:99px;background:var(--p100);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--p300),var(--p400));transition:width .4s}
+/* ring */
+.ring{--p:0;--c:var(--p400);width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--p100) 0);display:grid;place-items:center;flex:none}
+.ring::before{content:"";grid-area:1/1;width:86px;height:86px;border-radius:50%;background:#fff}
+.ring span{grid-area:1/1;font-size:24px;font-weight:700;z-index:1}
+.ring.sm{width:54px;height:54px}.ring.sm::before{width:40px;height:40px}.ring.sm span{font-size:13px}
+/* spheres */
+.sphere-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.sphere-row:last-child{border-bottom:0}
+.sphere-row .emo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none}
+.sphere-row .info{flex:1;min-width:0}
+.sphere-row .name{font-weight:600;display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.sphere-row .name small{color:var(--muted);font-weight:500}
+.sphere-card{position:relative}
+.sphere-card .top{display:flex;align-items:center;gap:12px}
+.sphere-card .emo{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px}
+.sphere-card .goal{color:var(--muted);font-size:13px;margin:12px 0 0;min-height:18px}
+.sphere-card .acts{position:absolute;top:10px;right:10px;display:flex}
+/* tasks */
+.task{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;border:1px solid var(--line);background:#fff;margin-bottom:10px;transition:background .2s}
+.task:hover{background:var(--p50)}
+.task.done .ttitle{text-decoration:line-through;color:var(--muted)}
+.check{width:26px;height:26px;border-radius:9px;border:2px solid var(--p300);background:#fff;cursor:pointer;flex:none;color:#fff;font-size:14px;display:grid;place-items:center;margin-top:1px}
+.task.done .check{background:var(--p400);border-color:var(--p400)}
+.tmain{flex:1;min-width:0}
+.ttitle{font-weight:600;word-break:break-word}
+.tnote{color:var(--muted);font-size:13px;margin-top:4px;white-space:pre-wrap}
+.tmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.prog{display:flex;align-items:center;gap:10px;margin-top:10px}
+.prog .pct{font-weight:700;color:var(--p500);width:44px;text-align:right;font-size:14px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:8px;border-radius:99px;background:linear-gradient(to right,var(--p400) var(--v,0%),var(--p100) var(--v,0%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--p400);box-shadow:0 2px 6px rgba(216,99,141,.3)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--p400)}
+.form-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px}
+@media(max-width:800px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .full{grid-column:1/-1}}
+/* finance */
+.month-sw{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+.month-sw b{min-width:150px;text-align:center;text-transform:capitalize}
+.toggle{display:inline-flex;background:var(--p50);border-radius:12px;padding:3px;border:1px solid var(--line)}
+.toggle button{border:0;background:transparent;padding:7px 12px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--muted)}
+.toggle button.on-in{background:#fff;color:var(--green);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.toggle button.on-out{background:#fff;color:var(--red);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.fin-form{display:grid;grid-template-columns:auto 1fr 1.3fr 1fr 1.3fr auto;gap:10px;align-items:center}
+@media(max-width:900px){.fin-form{grid-template-columns:1fr 1fr}}
+.cat-row{margin-bottom:12px}
+.cat-row .top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px;gap:8px}
+.cat-row .top span:last-child{font-weight:600;white-space:nowrap}
+.cat-row .bar>i.in{background:linear-gradient(90deg,#a8dcc2,var(--green))}
+.donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.donut{width:150px;height:150px;border-radius:50%;position:relative;flex:none}
+.donut::after{content:"";position:absolute;inset:28px;border-radius:50%;background:#fff}
+.legend{flex:1;min-width:160px}
+.legend div{display:flex;align-items:center;gap:8px;font-size:13px;margin:5px 0}
+.legend i{width:11px;height:11px;border-radius:4px;flex:none}
+.legend b{margin-left:auto}
+.tx{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px dashed var(--line)}
+.tx:last-child{border-bottom:0}
+.tx .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;font-weight:700}
+.tx .ic.in{background:#e3f5ec;color:var(--green)} .tx .ic.out{background:#ffe6ec;color:var(--red)}
+.tx .d{flex:1;min-width:0}
+.tx .d b{display:block;font-size:14px}
+.tx .d small{color:var(--muted)}
+.tx .amt{font-weight:700;white-space:nowrap}
+.chart6{display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:10px}
+.chart6 .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
+.chart6 .bars{flex:1;display:flex;align-items:flex-end;gap:4px;width:100%;justify-content:center}
+.chart6 .bars i{width:40%;max-width:22px;border-radius:7px 7px 3px 3px;min-height:2px}
+.chart6 .bars i.in{background:#9fd8bb} .chart6 .bars i.out{background:var(--p300)}
+.chart6 .col small{color:var(--muted);font-size:12px}
+.chart6 .col.cur small{color:var(--p500);font-weight:700}
+.legend-inline{display:flex;gap:14px;font-size:12px;color:var(--muted)}
+.legend-inline i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* dialog */
+dialog{border:0;border-radius:22px;padding:0;width:min(520px,94vw);box-shadow:0 20px 60px rgba(75,47,59,.25);color:var(--text)}
+dialog::backdrop{background:rgba(75,47,59,.25);backdrop-filter:blur(3px)}
+.dlg{padding:22px}
+.dlg h3{margin:0 0 16px}
+.dlg label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
+.dlg input,.dlg select{width:100%}
+.dlg .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.colors{display:flex;gap:8px;flex-wrap:wrap}
+.colors button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.colors button.sel{box-shadow:0 0 0 2px var(--p500)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);color:#fff;padding:10px 18px;border-radius:12px;transition:transform .3s;z-index:50;font-size:14px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.hint{font-size:13px;color:var(--muted);line-height:1.5}
+.list-scroll{max-height:420px;overflow:auto;padding-right:4px}
+.quote{font-style:italic;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <div class="flower">🌸</div>
+      <div>
+        <h1 id="greet">Привет!</h1>
+        <p id="today"></p>
+      </div>
+    </div>
+    <nav id="nav">
+      <button data-view="overview" class="active">Обзор</button>
+      <button data-view="tasks">Задачи</button>
+      <button data-view="finance">Финансы</button>
+      <button data-view="spheres">Сферы</button>
+      <button data-view="settings">Настройки</button>
+    </nav>
+  </header>
+
+  <!-- OVERVIEW -->
+  <section class="view active" id="v-overview">
+    <div class="grid g4">
+      <div class="card stat"><div class="lbl">Общий прогресс</div><div class="val" id="o-progress">0%</div><div class="sub" id="o-progress-sub"></div></div>
+      <div class="card stat"><div class="lbl">Активных задач</div><div class="val" id="o-active">0</div><div class="sub" id="o-done-sub"></div></div>
+      <div class="card stat"><div class="lbl">Просрочено</div><div class="val" id="o-over">0</div><div class="sub">задачи с прошедшим сроком</div></div>
+      <div class="card stat"><div class="lbl">Баланс месяца</div><div class="val" id="o-balance">0</div><div class="sub" id="o-balance-sub"></div></div>
+    </div>
+    <div class="grid g2 mt">
+      <div class="card">
+        <h2>Сферы жизни <small>средний % выполнения</small></h2>
+        <div id="o-spheres"></div>
+      </div>
+      <div class="grid" style="align-content:start">
+        <div class="card">
+          <h2>Ближайшие дедлайны <small>активные задачи</small></h2>
+          <div id="o-deadlines"></div>
+        </div>
+        <div class="card">
+          <h2>Деньги за месяц <small id="o-month"></small></h2>
+          <div id="o-fin"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TASKS -->
+  <section class="view" id="v-tasks">
+    <div class="card">
+      <h2>Новая задача</h2>
+      <form id="task-form" class="form-grid">
+        <input type="text" id="t-title" placeholder="Что нужно сделать?" required class="full">
+        <select id="t-sphere"></select>
+        <input type="date" id="t-deadline" title="Дедлайн">
+        <select id="t-prio">
+          <option value="1">Низкий приоритет</option>
+          <option value="2" selected>Средний приоритет</option>
+          <option value="3">Высокий приоритет</option>
+        </select>
+        <button class="btn" type="submit">Добавить</button>
+      </form>
+    </div>
+    <div class="card mt">
+      <div class="row" style="margin-bottom:12px">
+        <div class="chips" id="t-filter-sphere"></div>
+      </div>
+      <div class="row" style="margin-bottom:14px">
+        <div class="toggle" id="t-filter-status">
+          <button data-s="active" class="on-in">Активные</button>
+          <button data-s="done">Выполненные</button>
+          <button data-s="all">Все</button>
+        </div>
+        <div class="spacer"></div>
+        <select id="t-sort">
+          <option value="deadline">По дедлайну</option>
+          <option value="prio">По приоритету</option>
+          <option value="progress">По прогрессу</option>
+          <option value="new">Сначала новые</option>
+        </select>
+      </div>
+      <div id="t-list"></div>
+    </div>
+  </section>
+
+  <!-- FINANCE -->
+  <section class="view" id="v-finance">
+    <div class="row" style="margin-bottom:16px">
+      <div class="month-sw">
+        <button class="icon-btn" id="m-prev">‹</button>
+        <b id="m-label"></b>
+        <button class="icon-btn" id="m-next">›</button>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn ghost small" id="m-today">Текущий месяц</button>
+    </div>
+    <div class="grid g4">
+      <div class="card stat"><div class="lbl">Доходы</div><div class="val pos" id="f-in">0</div></div>
+      <div class="card stat"><div class="lbl">Расходы</div><div class="val neg" id="f-out">0</div></div>
+      <div class="card stat"><div class="lbl">Остаток</div><div class="val" id="f-bal">0</div></div>
+      <div class="card stat"><div class="lbl">Сбережено</div><div class="val" id="f-rate">—</div><div class="sub">доля дохода, что осталась</div></div>
+    </div>
+    <div class="card mt">
+      <h2>Добавить операцию</h2>
+      <form id="fin-form" class="fin-form">
+        <div class="toggle" id="f-type">
+          <button type="button" data-t="out" class="on-out">Расход</button>
+          <button type="button" data-t="in">Доход</button>
+        </div>
+        <input type="number" id="f-amount" placeholder="Сумма" min="0" step="0.01" required>
+        <input type="text" id="f-cat" list="f-cats" placeholder="Категория" required>
+        <input type="date" id="f-date" required>
+        <input type="text" id="f-note" placeholder="Комментарий (необязательно)">
+        <button class="btn" type="submit">Добавить</button>
+        <datalist id="f-cats"></datalist>
+      </form>
+    </div>
+    <div class="grid g2 mt">
+      <div class="card">
+        <h2>Откуда приходят деньги <small>доходы по источникам</small></h2>
+        <div id="f-sources"></div>
+      </div>
+      <div class="card">
+        <h2>Куда уходят деньги <small>расходы по категориям</small></h2>
+        <div id="f-spend"></div>
+      </div>
+    </div>
+    <div class="grid g2 mt">
+      <div class="card">
+        <h2>Последние 6 месяцев
+          <span class="legend-inline"><span><i style="background:#9fd8bb"></i>доход</span><span><i style="background:var(--p300)"></i>расход</span></span>
+        </h2>
+        <div class="chart6" id="f-chart"></div>
+      </div>
+      <div class="card">
+        <h2>Операции за месяц <small id="f-count"></small></h2>
+        <div class="list-scroll" id="f-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPHERES -->
+  <section class="view" id="v-spheres">
+    <div class="row" style="margin-bottom:16px">
+      <p class="hint" style="margin:0">Сферы — это области жизни. Нажми на карточку, чтобы увидеть её задачи.</p>
+      <div class="spacer"></div>
+      <button class="btn" id="s-add">+ Новая сфера</button>
+    </div>
+    <div class="grid g3" id="s-list"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="v-settings">
+    <div class="grid g2">
+      <div class="card">
+        <h2>Валюта</h2>
+        <div class="row">
+          <input type="text" id="set-cur" list="curs" style="width:120px">
+          <datalist id="curs"><option value="сом"><option value="₽"><option value="₸"><option value="$"><option value="€"><option value="₴"></datalist>
+          <button class="btn small" id="set-cur-save">Сохранить</button>
+        </div>
+        <p class="hint">Символ, который показывается рядом с суммами.</p>
+      </div>
+      <div class="card">
+        <h2>Резервная копия</h2>
+        <p class="hint" style="margin-top:0">Все данные хранятся только в этом браузере на этом устройстве. Время от времени сохраняй копию в файл — так ничего не потеряется, и её можно загрузить на другом устройстве.</p>
+        <div class="row">
+          <button class="btn" id="exp">Скачать копию</button>
+          <label class="btn ghost" style="cursor:pointer">Загрузить копию<input type="file" id="imp" accept=".json,application/json" hidden></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Очистить всё</h2>
+        <p class="hint" style="margin-top:0">Удалит все задачи, сферы и операции из этого браузера. Отменить нельзя.</p>
+        <button class="btn ghost" id="reset">Удалить все данные</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- task dialog -->
+<dialog id="dlg-task">
+  <form method="dialog" class="dlg" id="dt-form">
+    <h3>Редактировать задачу</h3>
+    <label>Название</label><input type="text" id="dt-title" required>
+    <label>Сфера</label><select id="dt-sphere"></select>
+    <div class="grid g2" style="gap:10px">
+      <div><label>Дедлайн</label><input type="date" id="dt-deadline"></div>
+      <div><label>Приоритет</label><select id="dt-prio"><option value="1">Низкий</option><option value="2">Средний</option><option value="3">Высокий</option></select></div>
+    </div>
+    <label>Прогресс: <b id="dt-pct">0%</b></label><input type="range" id="dt-progress" min="0" max="100" step="5">
+    <label>Заметка</label><textarea id="dt-note" placeholder="Шаги, ссылки, мысли…"></textarea>
+    <div class="acts">
+      <button type="button" class="btn ghost" data-close>Отмена</button>
+      <button type="submit" class="btn" value="save">Сохранить</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- sphere dialog -->
+<dialog id="dlg-sphere">
+  <form method="dialog" class="dlg" id="ds-form">
+    <h3 id="ds-h">Новая сфера</h3>
+    <div class="grid" style="grid-template-columns:80px 1fr;gap:10px">
+      <div><label>Эмодзи</label><input type="text" id="ds-emoji" maxlength="4" style="text-align:center"></div>
+      <div><label>Название</label><input type="text" id="ds-name" required></div>
+    </div>
+    <label>Цель / фокус (необязательно)</label><input type="text" id="ds-goal" placeholder="Например: бегать 3 раза в неделю">
+    <label>Цвет</label><div class="colors" id="ds-colors"></div>
+    <div class="acts">
+      <button type="button" class="btn ghost" data-close>Отмена</button>
+      <button type="submit" class="btn" value="save">Сохранить</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+const KEY = 'lifeplanner.v1';
+const COLORS = ['#f5a7c2','#f7b9a6','#cdb8f4','#a9dcc9','#f8d48f','#a9c8f3','#f2a9da','#e9b7bb','#b9e2a5'];
+const CAT_COLORS = ['#ec82a8','#f5a7c2','#cdb8f4','#f7b9a6','#a9c8f3','#a9dcc9','#f8d48f','#e9b7bb','#d4a5c9','#c9c2b8'];
+const IN_CATS = ['Зарплата','Подработка','Фриланс','Подарок','Кэшбэк','Проценты','Продажа вещей','Другое'];
+const OUT_CATS = ['Продукты','Кафе и рестораны','Жильё','Коммуналка','Транспорт','Красота','Здоровье','Одежда','Развлечения','Образование','Подписки','Подарки','Связь и интернет','Накопления','Другое'];
+
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const today = () => new Date().toLocaleDateString('sv-SE');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+function defaults() {
+  const sp = [
+    ['💗','Здоровье','Сон, спорт, питание'],
+    ['💼','Работа и карьера',''],
+    ['💰','Финансы','Подушка безопасности'],
+    ['📚','Саморазвитие','Книги, курсы, навыки'],
+    ['🤍','Отношения и семья',''],
+    ['🏡','Дом и быт',''],
+    ['🌸','Красота и уход',''],
+    ['✈️','Отдых и хобби',''],
+  ];
+  return {
+    spheres: sp.map((s, i) => ({ id: uid() + i, emoji: s[0], name: s[1], goal: s[2], color: COLORS[i % COLORS.length] })),
+    tasks: [], tx: [], settings: { currency: '₽' }
+  };
+}
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || defaults(); } catch { S = defaults(); }
+S.spheres ||= []; S.tasks ||= []; S.tx ||= []; S.settings ||= { currency: '₽' };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { console.warn('Не удалось сохранить', e); } };
+
+const ui = { view: 'overview', sphere: 'all', status: 'active', sort: 'deadline', month: today().slice(0, 7), ftype: 'out', editTask: null, editSphere: null, color: COLORS[0] };
+
+const money = n => (Math.round(n * 100) / 100).toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ' + S.settings.currency;
+const sphereById = id => S.spheres.find(s => s.id === id);
+const fmtDate = d => new Date(d + 'T00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+const monthName = m => { const [y, mo] = m.split('-').map(Number); return new Date(y, mo - 1, 1).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' }).replace(' г.', ''); };
+const shiftMonth = (m, k) => { const [y, mo] = m.split('-').map(Number); const d = new Date(y, mo - 1 + k, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+const daysLeft = d => Math.round((new Date(d + 'T00:00') - new Date(today() + 'T00:00')) / 864e5);
+const avg = arr => arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2000); }
+
+function deadlineBadge(t) {
+  if (!t.deadline) return '';
+  const dl = daysLeft(t.deadline);
+  if (t.progress >= 100) return `<span class="badge">📅 ${fmtDate(t.deadline)}</span>`;
+  if (dl < 0) return `<span class="badge over">⏰ просрочено · ${fmtDate(t.deadline)}</span>`;
+  if (dl === 0) return `<span class="badge soon">⏰ сегодня</span>`;
+  if (dl === 1) return `<span class="badge soon">⏰ завтра</span>`;
+  if (dl <= 3) return `<span class="badge soon">⏰ через ${dl} дн.</span>`;
+  return `<span class="badge">📅 ${fmtDate(t.deadline)}</span>`;
+}
+const prioBadge = p => p == 3 ? '<span class="badge" style="background:#ffe1e7;color:#d8638d">🔥 важно</span>' : p == 1 ? '<span class="badge" style="color:#a3818f">низкий</span>' : '';
+const sphereBadge = sp => sp ? `<span class="badge" style="background:${sp.color}33">${esc(sp.emoji)} ${esc(sp.name)}</span>` : '<span class="badge">без сферы</span>';
+
+/* ---------- OVERVIEW ---------- */
+function renderOverview() {
+  const h = new Date().getHours();
+  $('#greet').textContent = h < 5 ? 'Доброй ночи 🌙' : h < 12 ? 'Доброе утро ☀️' : h < 18 ? 'Добрый день 🌷' : 'Добрый вечер 🌙';
+  const d = new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  $('#today').textContent = d.charAt(0).toUpperCase() + d.slice(1);
+
+  const all = S.tasks, active = all.filter(t => t.progress < 100), done = all.length - active.length;
+  const over = active.filter(t => t.deadline && daysLeft(t.deadline) < 0);
+  $('#o-progress').textContent = avg(all.map(t => t.progress)) + '%';
+  $('#o-progress-sub').textContent = all.length ? `по ${all.length} задачам` : 'добавь первую задачу';
+  $('#o-active').textContent = active.length;
+  $('#o-done-sub').textContent = `выполнено: ${done}`;
+  $('#o-over').textContent = over.length;
+  $('#o-over').className = 'val' + (over.length ? ' neg' : '');
+
+  const m = today().slice(0, 7), mt = S.tx.filter(x => x.date.startsWith(m));
+  const inc = mt.filter(x => x.type === 'in').reduce((a, x) => a + x.amount, 0);
+  const out = mt.filter(x => x.type === 'out').reduce((a, x) => a + x.amount, 0);
+  $('#o-balance').textContent = money(inc - out);
+  $('#o-balance').className = 'val ' + (inc - out >= 0 ? 'pos' : 'neg');
+  $('#o-balance-sub').textContent = `доход ${money(inc)} · расход ${money(out)}`;
+  $('#o-month').textContent = monthName(m);
+
+  $('#o-spheres').innerHTML = S.spheres.length ? S.spheres.map(sp => {
+    const ts = all.filter(t => t.sphereId === sp.id), p = avg(ts.map(t => t.progress)), a = ts.filter(t => t.progress < 100).length;
+    return `<div class="sphere-row" data-go-sphere="${sp.id}">
+      <div class="emo" style="background:${sp.color}40">${esc(sp.emoji)}</div>
+      <div class="info"><div class="name"><span>${esc(sp.name)}</span><small>${ts.length ? p + '% · ' + a + ' в работе' : 'нет задач'}</small></div>
+      <div class="bar"><i style="width:${p}%;background:linear-gradient(90deg,${sp.color},var(--p400))"></i></div></div></div>`;
+  }).join('') : '<div class="empty">Добавь сферы во вкладке «Сферы»</div>';
+
+  const dl = active.filter(t => t.deadline).sort((a, b) => a.deadline.localeCompare(b.deadline)).slice(0, 6);
+  $('#o-deadlines').innerHTML = dl.length ? dl.map(t => `<div class="sphere-row" data-edit-task="${t.id}">
+      <div class="ring sm" style="--p:${t.progress}"><span>${t.progress}%</span></div>
+      <div class="info"><div style="font-weight:600;margin-bottom:5px">${esc(t.title)}</div><div class="tmeta" style="margin:0">${sphereBadge(sphereById(t.sphereId))}${deadlineBadge(t)}</div></div></div>`).join('')
+    : '<div class="empty">Нет задач с дедлайном ✨</div>';
+
+  const byCat = group(mt.filter(x => x.type === 'out')).slice(0, 4);
+  $('#o-fin').innerHTML = mt.length ? `
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <div><div class="hint">Пришло</div><b class="pos">+${money(inc)}</b></div>
+      <div><div class="hint">Ушло</div><b class="neg">−${money(out)}</b></div>
+      <div><div class="hint">Осталось</div><b>${money(inc - out)}</b></div>
+    </div>
+    ${byCat.length ? '<div class="hint" style="margin-bottom:8px">Больше всего трат:</div>' + byCat.map(([c, v]) => catRow(c, v, out, false)).join('') : ''}`
+    : '<div class="empty">В этом месяце операций пока нет.<br>Добавь их во вкладке «Финансы»</div>';
+}
+
+/* ---------- TASKS ---------- */
+function fillSphereSelects() {
+  const opts = S.spheres.map(s => `<option value="${s.id}">${esc(s.emoji)} ${esc(s.name)}</option>`).join('') + '<option value="">Без сферы</option>';
+  const cur = $('#t-sphere').value;
+  $('#t-sphere').innerHTML = opts;
+  if (ui.sphere !== 'all' && sphereById(ui.sphere)) $('#t-sphere').value = ui.sphere;
+  else if (cur !== undefined && [...$('#t-sphere').options].some(o => o.value === cur)) $('#t-sphere').value = cur;
+  $('#dt-sphere').innerHTML = opts;
+}
+function renderTasks() {
+  fillSphereSelects();
+  const chips = [{ id: 'all', label: 'Все сферы' }, ...S.spheres.map(s => ({ id: s.id, label: s.emoji + ' ' + s.name }))];
+  $('#t-filter-sphere').innerHTML = chips.map(c => {
+    const n = S.tasks.filter(t => (c.id === 'all' || t.sphereId === c.id) && t.progress < 100).length;
+    return `<button class="chip ${ui.sphere === c.id ? 'active' : ''}" data-chip="${c.id}">${esc(c.label)}${n ? ' · ' + n : ''}</button>`;
+  }).join('');
+  $$('#t-filter-status button').forEach(b => b.className = b.dataset.s === ui.status ? 'on-in' : '');
+  $('#t-sort').value = ui.sort;
+
+  let list = S.tasks.filter(t => ui.sphere === 'all' || t.sphereId === ui.sphere);
+  if (ui.status === 'active') list = list.filter(t => t.progress < 100);
+  if (ui.status === 'done') list = list.filter(t => t.progress >= 100);
+  const sorters = {
+    deadline: (a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999') || b.prio - a.prio,
+    prio: (a, b) => b.prio - a.prio || (a.deadline || '9999').localeCompare(b.deadline || '9999'),
+    progress: (a, b) => b.progress - a.progress,
+    new: (a, b) => b.created - a.created,
+  };
+  list.sort(sorters[ui.sort]);
+  $('#t-list').innerHTML = list.length ? list.map(t => `
+    <div class="task ${t.progress >= 100 ? 'done' : ''}">
+      <button class="check" data-toggle="${t.id}" title="Отметить выполненной">${t.progress >= 100 ? '✓' : ''}</button>
+      <div class="tmain">
+        <div class="ttitle">${esc(t.title)}</div>
+        ${t.note ? `<div class="tnote">${esc(t.note)}</div>` : ''}
+        <div class="tmeta">${sphereBadge(sphereById(t.sphereId))}${deadlineBadge(t)}${prioBadge(t.prio)}</div>
+        <div class="prog"><input type="range" min="0" max="100" step="5" value="${t.progress}" data-range="${t.id}" style="--v:${t.progress}%"><span class="pct">${t.progress}%</span></div>
+      </div>
+      <div><button class="icon-btn" data-edit-task="${t.id}" title="Редактировать">✎</button><button class="icon-btn" data-del-task="${t.id}" title="Удалить">✕</button></div>
+    </div>`).join('')
+    : `<div class="empty">${ui.status === 'done' ? 'Пока нет выполненных задач' : 'Задач нет — можно добавить новую выше 🌷'}</div>`;
+}
+
+/* ---------- FINANCE ---------- */
+function group(arr) {
+  const m = {};
+  arr.forEach(x => m[x.category] = (m[x.category] || 0) + x.amount);
+  return Object.entries(m).sort((a, b) => b[1] - a[1]);
+}
+function catRow(c, v, total, isIn) {
+  const p = total ? Math.round(v / total * 100) : 0;
+  return `<div class="cat-row"><div class="top"><span>${esc(c)}</span><span>${money(v)} · ${p}%</span></div><div class="bar"><i class="${isIn ? 'in' : ''}" style="width:${p}%"></i></div></div>`;
+}
+function renderFinance() {
+  $('#m-label').textContent = monthName(ui.month);
+  const mt = S.tx.filter(x => x.date.startsWith(ui.month));
+  const ins = mt.filter(x => x.type === 'in'), outs = mt.filter(x => x.type === 'out');
+  const inc = ins.reduce((a, x) => a + x.amount, 0), out = outs.reduce((a, x) => a + x.amount, 0);
+  $('#f-in').textContent = money(inc);
+  $('#f-out').textContent = money(out);
+  $('#f-bal').textContent = money(inc - out);
+  $('#f-bal').className = 'val ' + (inc - out >= 0 ? 'pos' : 'neg');
+  $('#f-rate').textContent = inc ? Math.round((inc - out) / inc * 100) + '%' : '—';
+
+  const src = group(ins);
+  $('#f-sources').innerHTML = src.length ? src.map(([c, v]) => catRow(c, v, inc, true)).join('') : '<div class="empty">Доходов в этом месяце нет</div>';
+
+  const sp = group(outs);
+  if (sp.length) {
+    let acc = 0;
+    const stops = sp.map(([c, v], i) => { const from = acc; acc += v / out * 100; return `${CAT_COLORS[i % CAT_COLORS.length]} ${from}% ${acc}%`; });
+    $('#f-spend').innerHTML = `<div class="donut-wrap"><div class="donut" style="background:conic-gradient(${stops.join(',')})"></div>
+      <div class="legend">${sp.map(([c, v], i) => `<div><i style="background:${CAT_COLORS[i % CAT_COLORS.length]}"></i>${esc(c)}<b>${money(v)} · ${Math.round(v / out * 100)}%</b></div>`).join('')}</div></div>`;
+  } else $('#f-spend').innerHTML = '<div class="empty">Расходов в этом месяце нет</div>';
+
+  const months = [...Array(6)].map((_, i) => shiftMonth(ui.month, i - 5));
+  const data = months.map(m => {
+    const t = S.tx.filter(x => x.date.startsWith(m));
+    return { m, i: t.filter(x => x.type === 'in').reduce((a, x) => a + x.amount, 0), o: t.filter(x => x.type === 'out').reduce((a, x) => a + x.amount, 0) };
+  });
+  const max = Math.max(1, ...data.flatMap(d => [d.i, d.o]));
+  $('#f-chart').innerHTML = data.map(d => {
+    const [y, mo] = d.m.split('-').map(Number);
+    const lbl = new Date(y, mo - 1, 1).toLocaleDateString('ru-RU', { month: 'short' }).replace('.', '');
+    return `<div class="col ${d.m === ui.month ? 'cur' : ''}"><div class="bars">
+      <i class="in" style="height:${d.i / max * 100}%" title="Доход: ${money(d.i)}"></i>
+      <i class="out" style="height:${d.o / max * 100}%" title="Расход: ${money(d.o)}"></i></div><small>${lbl}</small></div>`;
+  }).join('');
+
+  const list = [...mt].sort((a, b) => b.date.localeCompare(a.date) || b.created - a.created);
+  $('#f-count').textContent = list.length ? list.length + ' шт.' : '';
+  $('#f-list').innerHTML = list.length ? list.map(x => `<div class="tx">
+    <div class="ic ${x.type}">${x.type === 'in' ? '+' : '−'}</div>
+    <div class="d"><b>${esc(x.category)}</b><small>${fmtDate(x.date)}${x.note ? ' · ' + esc(x.note) : ''}</small></div>
+    <div class="amt ${x.type === 'in' ? 'pos' : 'neg'}">${x.type === 'in' ? '+' : '−'}${money(x.amount)}</div>
+    <button class="icon-btn" data-del-tx="${x.id}" title="Удалить">✕</button></div>`).join('')
+    : '<div class="empty">Операций нет</div>';
+
+  $$('#f-type button').forEach(b => b.className = b.dataset.t === ui.ftype ? (ui.ftype === 'in' ? 'on-in' : 'on-out') : '');
+  const used = [...new Set(S.tx.filter(x => x.type === ui.ftype).map(x => x.category))];
+  const base = ui.ftype === 'in' ? IN_CATS : OUT_CATS;
+  $('#f-cats').innerHTML = [...new Set([...used, ...base])].map(c => `<option value="${esc(c)}">`).join('');
+  $('#f-cat').placeholder = ui.ftype === 'in' ? 'Откуда (источник)' : 'Куда (категория)';
+}
+
+/* ---------- SPHERES ---------- */
+function renderSpheres() {
+  $('#s-list').innerHTML = S.spheres.map(sp => {
+    const ts = S.tasks.filter(t => t.sphereId === sp.id), p = avg(ts.map(t => t.progress));
+    const a = ts.filter(t => t.progress < 100).length, d = ts.length - a;
+    return `<div class="card sphere-card" data-go-sphere="${sp.id}" style="cursor:pointer">
+      <div class="acts"><button class="icon-btn" data-edit-sphere="${sp.id}" title="Изменить">✎</button><button class="icon-btn" data-del-sphere="${sp.id}" title="Удалить">✕</button></div>
+      <div class="top"><div class="emo" style="background:${sp.color}40">${esc(sp.emoji)}</div><div><b>${esc(sp.name)}</b><div class="hint">${ts.length ? `${a} в работе · ${d} готово` : 'нет задач'}</div></div></div>
+      <div class="row" style="margin-top:14px;gap:14px"><div class="ring sm" style="--p:${p};--c:${sp.color}"><span>${p}%</span></div>
+      <div style="flex:1"><div class="bar"><i style="width:${p}%;background:linear-gradient(90deg,${sp.color},var(--p400))"></i></div></div></div>
+      <p class="goal">${sp.goal ? '🎯 ' + esc(sp.goal) : ''}</p></div>`;
+  }).join('') || '<div class="card empty">Сфер пока нет</div>';
+}
+
+function renderAll() { renderOverview(); renderTasks(); renderFinance(); renderSpheres(); $('#set-cur').value = S.settings.currency; }
+function commit() { save(); renderAll(); }
+
+function show(view) {
+  ui.view = view;
+  $$('#nav button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'v-' + view));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- EVENTS ---------- */
+$('#nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.view); });
+
+$('#task-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const title = $('#t-title').value.trim(); if (!title) return;
+  S.tasks.push({ id: uid(), title, sphereId: $('#t-sphere').value, deadline: $('#t-deadline').value, prio: +$('#t-prio').value, progress: 0, note: '', created: Date.now() });
+  $('#t-title').value = ''; $('#t-deadline').value = '';
+  if (ui.status === 'done') ui.status = 'active';
+  commit(); toast('Задача добавлена 🌷'); $('#t-title').focus();
+});
+$('#t-filter-status').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ui.status = b.dataset.s; renderTasks(); } });
+$('#t-sort').addEventListener('change', e => { ui.sort = e.target.value; renderTasks(); });
+
+document.addEventListener('input', e => {
+  if (e.target.dataset.range) {
+    const v = +e.target.value; e.target.style.setProperty('--v', v + '%');
+    e.target.nextElementSibling.textContent = v + '%';
+  }
+  if (e.target.id === 'dt-progress') { $('#dt-pct').textContent = e.target.value + '%'; e.target.style.setProperty('--v', e.target.value + '%'); }
+});
+document.addEventListener('change', e => {
+  if (e.target.dataset.range) {
+    const t = S.tasks.find(t => t.id === e.target.dataset.range); if (!t) return;
+    const was = t.progress; t.progress = +e.target.value;
+    commit(); if (t.progress >= 100 && was < 100) toast('Готово! Так держать 💖');
+  }
+});
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-toggle],[data-edit-task],[data-del-task],[data-del-tx],[data-chip],[data-go-sphere],[data-edit-sphere],[data-del-sphere],[data-close]');
+  if (!el) return;
+  const d = el.dataset;
+  if (d.close !== undefined) { el.closest('dialog').close(); return; }
+  if (d.toggle) { const t = S.tasks.find(t => t.id === d.toggle); const was = t.progress; t.progress = t.progress >= 100 ? 0 : 100; commit(); if (!(was >= 100)) toast('Готово! Так держать 💖'); return; }
+  if (d.editTask) { openTask(d.editTask); return; }
+  if (d.delTask) { if (confirm('Удалить задачу?')) { S.tasks = S.tasks.filter(t => t.id !== d.delTask); commit(); } return; }
+  if (d.delTx) { if (confirm('Удалить операцию?')) { S.tx = S.tx.filter(x => x.id !== d.delTx); commit(); } return; }
+  if (d.chip) { ui.sphere = d.chip; renderTasks(); return; }
+  if (d.editSphere) { e.stopPropagation(); openSphere(d.editSphere); return; }
+  if (d.delSphere) {
+    e.stopPropagation();
+    const sp = sphereById(d.delSphere), n = S.tasks.filter(t => t.sphereId === sp.id).length;
+    if (confirm(`Удалить сферу «${sp.name}»?` + (n ? `\nЕё задачи (${n}) останутся, но будут «без сферы».` : ''))) {
+      S.spheres = S.spheres.filter(s => s.id !== sp.id);
+      S.tasks.forEach(t => { if (t.sphereId === sp.id) t.sphereId = ''; });
+      if (ui.sphere === sp.id) ui.sphere = 'all';
+      commit();
+    }
+    return;
+  }
+  if (d.goSphere) { ui.sphere = d.goSphere; ui.status = 'active'; renderTasks(); show('tasks'); }
+});
+
+function openTask(id) {
+  const t = S.tasks.find(t => t.id === id); if (!t) return;
+  ui.editTask = id; fillSphereSelects();
+  $('#dt-title').value = t.title; $('#dt-sphere').value = t.sphereId || ''; $('#dt-deadline').value = t.deadline || '';
+  $('#dt-prio').value = t.prio; $('#dt-progress').value = t.progress; $('#dt-progress').style.setProperty('--v', t.progress + '%');
+  $('#dt-pct').textContent = t.progress + '%'; $('#dt-note').value = t.note || '';
+  $('#dlg-task').showModal();
+}
+$('#dt-form').addEventListener('submit', () => {
+  const t = S.tasks.find(t => t.id === ui.editTask); if (!t) return;
+  Object.assign(t, { title: $('#dt-title').value.trim() || t.title, sphereId: $('#dt-sphere').value, deadline: $('#dt-deadline').value, prio: +$('#dt-prio').value, progress: +$('#dt-progress').value, note: $('#dt-note').value.trim() });
+  commit(); toast('Сохранено');
+});
+
+function openSphere(id) {
+  const sp = id ? sphereById(id) : null;
+  ui.editSphere = id || null;
+  $('#ds-h').textContent = sp ? 'Изменить сферу' : 'Новая сфера';
+  $('#ds-emoji').value = sp ? sp.emoji : '⭐'; $('#ds-name').value = sp ? sp.name : ''; $('#ds-goal').value = sp ? sp.goal || '' : '';
+  ui.color = sp ? sp.color : COLORS[S.spheres.length % COLORS.length];
+  renderColors(); $('#dlg-sphere').showModal();
+}
+function renderColors() { $('#ds-colors').innerHTML = COLORS.map(c => `<button type="button" data-color="${c}" class="${c === ui.color ? 'sel' : ''}" style="background:${c}"></button>`).join(''); }
+$('#ds-colors').addEventListener('click', e => { const b = e.target.closest('[data-color]'); if (b) { ui.color = b.dataset.color; renderColors(); } });
+$('#s-add').addEventListener('click', () => openSphere());
+$('#ds-form').addEventListener('submit', () => {
+  const name = $('#ds-name').value.trim(); if (!name) return;
+  const data = { emoji: $('#ds-emoji').value.trim() || '⭐', name, goal: $('#ds-goal').value.trim(), color: ui.color };
+  if (ui.editSphere) Object.assign(sphereById(ui.editSphere), data);
+  else S.spheres.push({ id: uid(), ...data });
+  commit(); toast('Сфера сохранена');
+});
+
+$('#f-type').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ui.ftype = b.dataset.t; $('#f-cat').value = ''; renderFinance(); } });
+$('#fin-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const amount = parseFloat($('#f-amount').value);
+  if (!(amount > 0)) { toast('Введи сумму больше нуля'); return; }
+  const date = $('#f-date').value || today();
+  S.tx.push({ id: uid(), type: ui.ftype, amount, category: $('#f-cat').value.trim() || 'Другое', date, note: $('#f-note').value.trim(), created: Date.now() });
+  ui.month = date.slice(0, 7);
+  $('#f-amount').value = ''; $('#f-note').value = ''; $('#f-cat').value = '';
+  commit(); toast(ui.ftype === 'in' ? 'Доход добавлен 💸' : 'Расход добавлен');
+  $('#f-amount').focus();
+});
+$('#m-prev').addEventListener('click', () => { ui.month = shiftMonth(ui.month, -1); renderFinance(); });
+$('#m-next').addEventListener('click', () => { ui.month = shiftMonth(ui.month, 1); renderFinance(); });
+$('#m-today').addEventListener('click', () => { ui.month = today().slice(0, 7); renderFinance(); });
+
+$('#set-cur-save').addEventListener('click', () => { S.settings.currency = $('#set-cur').value.trim() || '₽'; commit(); toast('Валюта сохранена'); });
+$('#exp').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `planner-backup-${today()}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$('#imp').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (!Array.isArray(d.tasks) || !Array.isArray(d.spheres) || !Array.isArray(d.tx)) throw 0;
+    if (!confirm('Заменить текущие данные данными из файла?')) return;
+    S = { spheres: d.spheres, tasks: d.tasks, tx: d.tx, settings: d.settings || { currency: '₽' } };
+    commit(); toast('Копия загружена');
+  } catch { toast('Не получилось прочитать файл'); }
+  e.target.value = '';
+});
+$('#reset').addEventListener('click', () => {
+  if (confirm('Точно удалить ВСЕ данные? Это нельзя отменить.')) { S = defaults(); commit(); toast('Данные очищены'); }
+});
+
+$('#f-date').value = today();
+renderAll();
+})();
+</script>
+</body>
+</html>
