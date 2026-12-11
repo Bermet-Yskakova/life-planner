@@ -8,7 +8,7 @@
 <style>
 :root{
   --bg:#fff8fa; --card:#ffffff; --p50:#fff3f7; --p100:#ffe4ee; --p200:#fbcadb; --p300:#f5a7c2; --p400:#ec82a8; --p500:#d8638d;
-  --text:#4b2f3b; --muted:#a3818f; --line:#f7dfe8; --green:#6fbf98; --red:#e0607a;
+  --text:#4b2f3b; --muted:#a3818f; --line:#f7dfe8; --green:#5fb48b; --red:#e0607a;
   --shadow:0 8px 28px rgba(216,99,141,.08); --r:20px;
 }
 *{box-sizing:border-box}
@@ -17,13 +17,13 @@ body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans
   background-image:radial-gradient(circle at 0% 0%,#ffe3ee 0,transparent 38%),radial-gradient(circle at 100% 25%,#fff0f6 0,transparent 35%),radial-gradient(circle at 50% 100%,#fdeef4 0,transparent 40%);
   background-attachment:fixed;min-height:100vh;font-size:15px}
 button,input,select,textarea{font:inherit;color:inherit}
-.wrap{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
+.wrap{max-width:1140px;margin:0 auto;padding:22px 18px 60px}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .logo{display:flex;align-items:center;gap:12px}
 .logo .flower{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--p200),var(--p400));display:grid;place-items:center;font-size:24px;box-shadow:var(--shadow)}
-.logo h1{font-size:22px;margin:0;letter-spacing:.2px}
+.logo h1{font-size:22px;margin:0}
 .logo p{margin:2px 0 0;color:var(--muted);font-size:13px}
-nav{display:flex;gap:6px;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);padding:6px;border-radius:999px;box-shadow:var(--shadow);border:1px solid var(--line);position:sticky;top:10px;z-index:5;overflow-x:auto}
+nav{display:flex;gap:6px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);padding:6px;border-radius:999px;box-shadow:var(--shadow);border:1px solid var(--line);position:sticky;top:10px;z-index:5;overflow-x:auto;max-width:100%}
 nav button{border:0;background:transparent;padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;color:var(--muted);font-weight:600}
 nav button.active{background:linear-gradient(135deg,var(--p300),var(--p400));color:#fff;box-shadow:0 4px 14px rgba(236,130,168,.35)}
 nav button:not(.active):hover{background:var(--p50);color:var(--p500)}
@@ -34,13 +34,14 @@ nav button:not(.active):hover{background:var(--p50);color:var(--p500)}
 .g4{grid-template-columns:repeat(4,1fr)}
 .g2{grid-template-columns:1fr 1fr}
 .g3{grid-template-columns:repeat(3,1fr)}
+.gauto{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
 @media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.g2,.g3{grid-template-columns:1fr}.wrap{padding:14px 12px 50px}}
 .card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);border:1px solid var(--line)}
-.card h2{font-size:16px;margin:0 0 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h2{font-size:16px;margin:0 0 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .card h2 small{font-weight:500;color:var(--muted);font-size:12px}
 .stat .lbl{color:var(--muted);font-size:13px}
-.stat .val{font-size:26px;font-weight:700;margin-top:6px}
+.stat .val{font-size:24px;font-weight:700;margin-top:6px;word-break:break-word}
 .stat .sub{font-size:12px;color:var(--muted);margin-top:4px}
 .pos{color:var(--green)} .neg{color:var(--red)}
 .mt{margin-top:16px}
@@ -48,28 +49,30 @@ nav button:not(.active):hover{background:var(--p50);color:var(--p500)}
 .spacer{flex:1}
 input[type=text],input[type=number],input[type=date],select,textarea{border:1px solid var(--line);background:var(--p50);border-radius:12px;padding:10px 12px;outline:none;min-width:0}
 input:focus,select:focus,textarea:focus{border-color:var(--p300);background:#fff;box-shadow:0 0 0 3px var(--p100)}
+input:disabled{opacity:.45}
 textarea{width:100%;resize:vertical;min-height:70px}
-.btn{border:0;border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:600;background:linear-gradient(135deg,var(--p300),var(--p400));color:#fff;box-shadow:0 4px 14px rgba(236,130,168,.3);transition:transform .1s}
+.btn{border:0;border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:600;background:linear-gradient(135deg,var(--p300),var(--p400));color:#fff;box-shadow:0 4px 14px rgba(236,130,168,.3);transition:transform .1s;white-space:nowrap}
 .btn:hover{transform:translateY(-1px)}
 .btn.ghost{background:var(--p50);color:var(--p500);box-shadow:none;border:1px solid var(--line)}
-.btn.small{padding:6px 10px;font-size:13px}
-.icon-btn{border:0;background:transparent;cursor:pointer;width:32px;height:32px;border-radius:10px;color:var(--muted);font-size:15px}
+.btn.small{padding:6px 11px;font-size:13px}
+.icon-btn{border:0;background:transparent;cursor:pointer;width:32px;height:32px;border-radius:10px;color:var(--muted);font-size:15px;flex:none}
 .icon-btn:hover{background:var(--p50);color:var(--p500)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px;color:var(--text)}
 .chip.active{background:var(--p100);border-color:var(--p300);color:var(--p500);font-weight:600}
+.chip.big{padding:9px 16px;font-size:14px;font-weight:600}
 .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:12px;background:var(--p50);white-space:nowrap}
 .badge.over{background:#ffe1e7;color:var(--red);font-weight:600}
 .badge.soon{background:#fff1dc;color:#c58a2a}
+.badge.ok{background:#e3f5ec;color:var(--green)}
 .empty{color:var(--muted);text-align:center;padding:22px 10px;font-size:14px}
 .bar{height:10px;border-radius:99px;background:var(--p100);overflow:hidden}
 .bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--p300),var(--p400));transition:width .4s}
-/* ring */
+.bar>i.in{background:linear-gradient(90deg,#a8dcc2,var(--green))}
 .ring{--p:0;--c:var(--p400);width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--p100) 0);display:grid;place-items:center;flex:none}
 .ring::before{content:"";grid-area:1/1;width:86px;height:86px;border-radius:50%;background:#fff}
 .ring span{grid-area:1/1;font-size:24px;font-weight:700;z-index:1}
 .ring.sm{width:54px;height:54px}.ring.sm::before{width:40px;height:40px}.ring.sm span{font-size:13px}
-/* spheres */
 .sphere-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer}
 .sphere-row:last-child{border-bottom:0}
 .sphere-row .emo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none}
@@ -78,26 +81,34 @@ textarea{width:100%;resize:vertical;min-height:70px}
 .sphere-row .name small{color:var(--muted);font-weight:500}
 .sphere-card{position:relative}
 .sphere-card .top{display:flex;align-items:center;gap:12px}
-.sphere-card .emo{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px}
+.sphere-card .emo{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;flex:none}
 .sphere-card .goal{color:var(--muted);font-size:13px;margin:12px 0 0;min-height:18px}
 .sphere-card .acts{position:absolute;top:10px;right:10px;display:flex}
-/* tasks */
 .task{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;border:1px solid var(--line);background:#fff;margin-bottom:10px;transition:background .2s}
 .task:hover{background:var(--p50)}
 .task.done .ttitle{text-decoration:line-through;color:var(--muted)}
 .check{width:26px;height:26px;border-radius:9px;border:2px solid var(--p300);background:#fff;cursor:pointer;flex:none;color:#fff;font-size:14px;display:grid;place-items:center;margin-top:1px}
-.task.done .check{background:var(--p400);border-color:var(--p400)}
+.task.done .check,.check.on{background:var(--p400);border-color:var(--p400)}
 .tmain{flex:1;min-width:0}
 .ttitle{font-weight:600;word-break:break-word}
 .tnote{color:var(--muted);font-size:13px;margin-top:4px;white-space:pre-wrap}
 .tmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .prog{display:flex;align-items:center;gap:10px;margin-top:10px}
 .prog .pct{font-weight:700;color:var(--p500);width:44px;text-align:right;font-size:14px}
-input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:8px;border-radius:99px;background:linear-gradient(to right,var(--p400) var(--v,0%),var(--p100) var(--v,0%));outline:none;cursor:pointer}
+.week{display:flex;gap:6px;margin-top:10px}
+.week span{width:30px;text-align:center;font-size:11px;color:var(--muted)}
+.week span i{display:block;width:22px;height:22px;margin:0 auto 3px;border-radius:8px;background:var(--p100)}
+.week span i.on{background:linear-gradient(135deg,var(--p300),var(--p400))}
+.week span.today{color:var(--p500);font-weight:700}
+.section-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:6px 0 10px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:8px;border-radius:99px;background:linear-gradient(to right,var(--p400) var(--v,0%),var(--p100) var(--v,0%));outline:none;cursor:pointer;padding:0;border:0}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--p400);box-shadow:0 2px 6px rgba(216,99,141,.3)}
 input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--p400)}
-.form-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px}
-@media(max-width:800px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .full{grid-column:1/-1}}
+.form-grid{display:grid;grid-template-columns:2fr 1.1fr 1fr 1fr auto auto;gap:10px;align-items:center}
+@media(max-width:900px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .full{grid-column:1/-1}}
+.daily-toggle{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--p50);border-radius:12px;padding:9px 12px;cursor:pointer;white-space:nowrap;font-size:14px}
+.daily-toggle input{accent-color:var(--p400);width:16px;height:16px;margin:0}
+.auto-hint{font-size:13px;color:var(--p500);margin-top:8px;min-height:18px}
 /* finance */
 .month-sw{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
 .month-sw b{min-width:150px;text-align:center;text-transform:capitalize}
@@ -105,23 +116,25 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .toggle button{border:0;background:transparent;padding:7px 12px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--muted)}
 .toggle button.on-in{background:#fff;color:var(--green);box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .toggle button.on-out{background:#fff;color:var(--red);box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.fin-form{display:grid;grid-template-columns:auto 1fr 1.3fr 1fr 1.3fr auto;gap:10px;align-items:center}
-@media(max-width:900px){.fin-form{grid-template-columns:1fr 1fr}}
+.toggle button.on-tr{background:#fff;color:#8a73c9;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.fin-form{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:10px;align-items:center}
+.fin-form .span2{grid-column:span 2}
+@media(max-width:800px){.fin-form{grid-template-columns:1fr 1fr}.fin-form .span2{grid-column:1/-1}}
+.fsec{display:none}.fsec.active{display:block;animation:fade .25s ease}
 .cat-row{margin-bottom:12px}
 .cat-row .top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px;gap:8px}
 .cat-row .top span:last-child{font-weight:600;white-space:nowrap}
-.cat-row .bar>i.in{background:linear-gradient(90deg,#a8dcc2,var(--green))}
 .donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .donut{width:150px;height:150px;border-radius:50%;position:relative;flex:none}
 .donut::after{content:"";position:absolute;inset:28px;border-radius:50%;background:#fff}
 .legend{flex:1;min-width:160px}
 .legend div{display:flex;align-items:center;gap:8px;font-size:13px;margin:5px 0}
 .legend i{width:11px;height:11px;border-radius:4px;flex:none}
-.legend b{margin-left:auto}
+.legend b{margin-left:auto;white-space:nowrap}
 .tx{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px dashed var(--line)}
 .tx:last-child{border-bottom:0}
 .tx .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;font-weight:700}
-.tx .ic.in{background:#e3f5ec;color:var(--green)} .tx .ic.out{background:#ffe6ec;color:var(--red)}
+.tx .ic.in{background:#e3f5ec;color:var(--green)} .tx .ic.out{background:#ffe6ec;color:var(--red)} .tx .ic.tr{background:#efe9fb;color:#8a73c9}
 .tx .d{flex:1;min-width:0}
 .tx .d b{display:block;font-size:14px}
 .tx .d small{color:var(--muted)}
@@ -133,24 +146,40 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .chart6 .bars i.in{background:#9fd8bb} .chart6 .bars i.out{background:var(--p300)}
 .chart6 .col small{color:var(--muted);font-size:12px}
 .chart6 .col.cur small{color:var(--p500);font-weight:700}
-.legend-inline{display:flex;gap:14px;font-size:12px;color:var(--muted)}
+.legend-inline{display:flex;gap:14px;font-size:12px;color:var(--muted);font-weight:500}
 .legend-inline i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.item{padding:12px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.item .head{display:flex;align-items:center;gap:10px}
+.item .head .t{flex:1;min-width:0;font-weight:600}
+.item .head .t small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.item .amt{font-weight:700;white-space:nowrap}
+.item.closed{opacity:.55}
+.bank-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.bank-ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;font-size:15px}
+.big-num{font-size:22px;font-weight:700}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:12px 0;font-size:13px}
+.kv div span{display:block;color:var(--muted);font-size:12px}
+.kv div b{font-size:14px}
+.card-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
 /* dialog */
 dialog{border:0;border-radius:22px;padding:0;width:min(520px,94vw);box-shadow:0 20px 60px rgba(75,47,59,.25);color:var(--text)}
 dialog::backdrop{background:rgba(75,47,59,.25);backdrop-filter:blur(3px)}
-.dlg{padding:22px}
-.dlg h3{margin:0 0 16px}
+.dlg{padding:22px;max-height:88vh;overflow:auto}
+.dlg h3{margin:0 0 6px}
 .dlg label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
 .dlg input,.dlg select{width:100%}
 .dlg .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.df-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.df-grid>div{grid-column:1/-1}.df-grid>div.half{grid-column:auto}
+.df-grid .note{font-size:12px;color:var(--muted);margin-top:4px}
 .colors{display:flex;gap:8px;flex-wrap:wrap}
 .colors button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
 .colors button.sel{box-shadow:0 0 0 2px var(--p500)}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);color:#fff;padding:10px 18px;border-radius:12px;transition:transform .3s;z-index:50;font-size:14px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--text);color:#fff;padding:10px 18px;border-radius:12px;transition:transform .3s;z-index:50;font-size:14px}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .hint{font-size:13px;color:var(--muted);line-height:1.5}
-.list-scroll{max-height:420px;overflow:auto;padding-right:4px}
-.quote{font-style:italic;color:var(--muted);font-size:13px}
+.list-scroll{max-height:440px;overflow:auto;padding-right:4px}
 </style>
 </head>
 <body>
@@ -158,10 +187,7 @@ dialog::backdrop{background:rgba(75,47,59,.25);backdrop-filter:blur(3px)}
   <header>
     <div class="logo">
       <div class="flower">🌸</div>
-      <div>
-        <h1 id="greet">Привет!</h1>
-        <p id="today"></p>
-      </div>
+      <div><h1 id="greet">Привет!</h1><p id="today"></p></div>
     </div>
     <nav id="nav">
       <button data-view="overview" class="active">Обзор</button>
@@ -176,24 +202,18 @@ dialog::backdrop{background:rgba(75,47,59,.25);backdrop-filter:blur(3px)}
   <section class="view active" id="v-overview">
     <div class="grid g4">
       <div class="card stat"><div class="lbl">Общий прогресс</div><div class="val" id="o-progress">0%</div><div class="sub" id="o-progress-sub"></div></div>
-      <div class="card stat"><div class="lbl">Активных задач</div><div class="val" id="o-active">0</div><div class="sub" id="o-done-sub"></div></div>
+      <div class="card stat"><div class="lbl">Ежедневное сегодня</div><div class="val" id="o-daily">0/0</div><div class="sub" id="o-daily-sub"></div></div>
       <div class="card stat"><div class="lbl">Просрочено</div><div class="val" id="o-over">0</div><div class="sub">задачи с прошедшим сроком</div></div>
-      <div class="card stat"><div class="lbl">Баланс месяца</div><div class="val" id="o-balance">0</div><div class="sub" id="o-balance-sub"></div></div>
+      <div class="card stat"><div class="lbl">Мой капитал</div><div class="val" id="o-net">0</div><div class="sub" id="o-net-sub"></div></div>
     </div>
     <div class="grid g2 mt">
-      <div class="card">
-        <h2>Сферы жизни <small>средний % выполнения</small></h2>
-        <div id="o-spheres"></div>
+      <div class="grid" style="align-content:start">
+        <div class="card"><h2>Сферы жизни <small>средний % выполнения</small></h2><div id="o-spheres"></div></div>
       </div>
       <div class="grid" style="align-content:start">
-        <div class="card">
-          <h2>Ближайшие дедлайны <small>активные задачи</small></h2>
-          <div id="o-deadlines"></div>
-        </div>
-        <div class="card">
-          <h2>Деньги за месяц <small id="o-month"></small></h2>
-          <div id="o-fin"></div>
-        </div>
+        <div class="card"><h2>Каждый день <small id="o-daily-date"></small></h2><div id="o-daily-list"></div></div>
+        <div class="card"><h2>Ближайшее <small>дедлайны и платежи</small></h2><div id="o-deadlines"></div></div>
+        <div class="card"><h2>Деньги за месяц <small id="o-month"></small></h2><div id="o-fin"></div></div>
       </div>
     </div>
   </section>
@@ -203,24 +223,25 @@ dialog::backdrop{background:rgba(75,47,59,.25);backdrop-filter:blur(3px)}
     <div class="card">
       <h2>Новая задача</h2>
       <form id="task-form" class="form-grid">
-        <input type="text" id="t-title" placeholder="Что нужно сделать?" required class="full">
-        <select id="t-sphere"></select>
+        <input type="text" id="t-title" placeholder="Что нужно сделать?" required class="full" autocomplete="off">
+        <select id="t-sphere" title="Сфера"></select>
         <input type="date" id="t-deadline" title="Дедлайн">
         <select id="t-prio">
           <option value="1">Низкий приоритет</option>
           <option value="2" selected>Средний приоритет</option>
           <option value="3">Высокий приоритет</option>
         </select>
+        <label class="daily-toggle" title="Задача повторяется каждый день"><input type="checkbox" id="t-daily">🔁 Каждый день</label>
         <button class="btn" type="submit">Добавить</button>
       </form>
+      <div class="auto-hint" id="t-auto"></div>
     </div>
     <div class="card mt">
-      <div class="row" style="margin-bottom:12px">
-        <div class="chips" id="t-filter-sphere"></div>
-      </div>
+      <div class="row" style="margin-bottom:12px"><div class="chips" id="t-filter-sphere"></div></div>
+      <div id="t-daily-list"></div>
       <div class="row" style="margin-bottom:14px">
         <div class="toggle" id="t-filter-status">
-          <button data-s="active" class="on-in">Активные</button>
+          <button data-s="active">Активные</button>
           <button data-s="done">Выполненные</button>
           <button data-s="all">Все</button>
         </div>
@@ -238,56 +259,101 @@ dialog::backdrop{background:rgba(75,47,59,.25);backdrop-filter:blur(3px)}
 
   <!-- FINANCE -->
   <section class="view" id="v-finance">
-    <div class="row" style="margin-bottom:16px">
-      <div class="month-sw">
-        <button class="icon-btn" id="m-prev">‹</button>
-        <b id="m-label"></b>
-        <button class="icon-btn" id="m-next">›</button>
+    <div class="grid gauto">
+      <div class="card stat"><div class="lbl">На счетах</div><div class="val" id="fs-acc">0</div><div class="sub" id="fs-acc-sub"></div></div>
+      <div class="card stat"><div class="lbl">Накоплено</div><div class="val pos" id="fs-goals">0</div><div class="sub" id="fs-goals-sub"></div></div>
+      <div class="card stat"><div class="lbl">Кредиты</div><div class="val neg" id="fs-cred">0</div><div class="sub" id="fs-cred-sub"></div></div>
+      <div class="card stat"><div class="lbl">Долги</div><div class="val" id="fs-debt">0</div><div class="sub" id="fs-debt-sub"></div></div>
+      <div class="card stat"><div class="lbl">Капитал</div><div class="val" id="fs-net">0</div><div class="sub">всё моё минус все долги</div></div>
+    </div>
+
+    <div class="chips mt" id="f-tabs" style="margin-bottom:16px">
+      <button class="chip big active" data-ftab="ops">💸 Операции</button>
+      <button class="chip big" data-ftab="acc">🏦 Счета и банки</button>
+      <button class="chip big" data-ftab="goals">🐷 Накопления</button>
+      <button class="chip big" data-ftab="cred">📄 Кредиты</button>
+      <button class="chip big" data-ftab="debts">🤝 Долги</button>
+    </div>
+
+    <!-- operations -->
+    <div class="fsec active" id="fsec-ops">
+      <div class="row" style="margin-bottom:16px">
+        <div class="month-sw"><button class="icon-btn" id="m-prev">‹</button><b id="m-label"></b><button class="icon-btn" id="m-next">›</button></div>
+        <div class="spacer"></div>
+        <button class="btn ghost small" id="m-today">Текущий месяц</button>
       </div>
-      <div class="spacer"></div>
-      <button class="btn ghost small" id="m-today">Текущий месяц</button>
-    </div>
-    <div class="grid g4">
-      <div class="card stat"><div class="lbl">Доходы</div><div class="val pos" id="f-in">0</div></div>
-      <div class="card stat"><div class="lbl">Расходы</div><div class="val neg" id="f-out">0</div></div>
-      <div class="card stat"><div class="lbl">Остаток</div><div class="val" id="f-bal">0</div></div>
-      <div class="card stat"><div class="lbl">Сбережено</div><div class="val" id="f-rate">—</div><div class="sub">доля дохода, что осталась</div></div>
-    </div>
-    <div class="card mt">
-      <h2>Добавить операцию</h2>
-      <form id="fin-form" class="fin-form">
-        <div class="toggle" id="f-type">
-          <button type="button" data-t="out" class="on-out">Расход</button>
-          <button type="button" data-t="in">Доход</button>
+      <div class="grid g4">
+        <div class="card stat"><div class="lbl">Доходы</div><div class="val pos" id="f-in">0</div></div>
+        <div class="card stat"><div class="lbl">Расходы</div><div class="val neg" id="f-out">0</div></div>
+        <div class="card stat"><div class="lbl">Остаток</div><div class="val" id="f-bal">0</div></div>
+        <div class="card stat"><div class="lbl">Сбережено</div><div class="val" id="f-rate">—</div><div class="sub">доля дохода, что осталась</div></div>
+      </div>
+      <div class="card mt">
+        <h2>Добавить операцию</h2>
+        <form id="fin-form" class="fin-form">
+          <div class="toggle" id="f-type">
+            <button type="button" data-t="out">Расход</button>
+            <button type="button" data-t="in">Доход</button>
+            <button type="button" data-t="tr">Перевод</button>
+          </div>
+          <input type="number" id="f-amount" placeholder="Сумма, сом" min="0" step="any" required>
+          <select id="f-acc" title="Счёт"></select>
+          <input type="text" id="f-cat" list="f-cats" placeholder="Категория">
+          <select id="f-to" title="На какой счёт" style="display:none"></select>
+          <input type="date" id="f-date" required>
+          <input type="text" id="f-note" placeholder="Комментарий (необязательно)" class="span2">
+          <button class="btn" type="submit">Добавить</button>
+          <datalist id="f-cats"></datalist>
+        </form>
+      </div>
+      <div class="grid g2 mt">
+        <div class="card"><h2>Откуда приходят деньги <small>доходы по источникам</small></h2><div id="f-sources"></div></div>
+        <div class="card"><h2>Куда уходят деньги <small>расходы по категориям</small></h2><div id="f-spend"></div></div>
+      </div>
+      <div class="grid g2 mt">
+        <div class="card">
+          <h2>Последние 6 месяцев <span class="legend-inline"><span><i style="background:#9fd8bb"></i>доход</span><span><i style="background:var(--p300)"></i>расход</span></span></h2>
+          <div class="chart6" id="f-chart"></div>
         </div>
-        <input type="number" id="f-amount" placeholder="Сумма" min="0" step="0.01" required>
-        <input type="text" id="f-cat" list="f-cats" placeholder="Категория" required>
-        <input type="date" id="f-date" required>
-        <input type="text" id="f-note" placeholder="Комментарий (необязательно)">
-        <button class="btn" type="submit">Добавить</button>
-        <datalist id="f-cats"></datalist>
-      </form>
-    </div>
-    <div class="grid g2 mt">
-      <div class="card">
-        <h2>Откуда приходят деньги <small>доходы по источникам</small></h2>
-        <div id="f-sources"></div>
-      </div>
-      <div class="card">
-        <h2>Куда уходят деньги <small>расходы по категориям</small></h2>
-        <div id="f-spend"></div>
+        <div class="card"><h2>Операции за месяц <small id="f-count"></small></h2><div class="list-scroll" id="f-list"></div></div>
       </div>
     </div>
-    <div class="grid g2 mt">
-      <div class="card">
-        <h2>Последние 6 месяцев
-          <span class="legend-inline"><span><i style="background:#9fd8bb"></i>доход</span><span><i style="background:var(--p300)"></i>расход</span></span>
-        </h2>
-        <div class="chart6" id="f-chart"></div>
+
+    <!-- accounts -->
+    <div class="fsec" id="fsec-acc">
+      <div class="row" style="margin-bottom:16px">
+        <p class="hint" style="margin:0">Карты, депозиты, наличные и кошельки в разных банках. Баланс считается сам по операциям.</p>
+        <div class="spacer"></div>
+        <button class="btn" id="acc-add">+ Счёт</button>
       </div>
-      <div class="card">
-        <h2>Операции за месяц <small id="f-count"></small></h2>
-        <div class="list-scroll" id="f-list"></div>
+      <div class="grid g2" id="acc-list"></div>
+    </div>
+
+    <!-- goals -->
+    <div class="fsec" id="fsec-goals">
+      <div class="row" style="margin-bottom:16px">
+        <p class="hint" style="margin:0">Копи на цель (с суммой и сроком) или просто откладывай без цели.</p>
+        <div class="spacer"></div>
+        <button class="btn" id="goal-add">+ Накопление</button>
+      </div>
+      <div class="grid g3" id="goal-list"></div>
+    </div>
+
+    <!-- credits -->
+    <div class="fsec" id="fsec-cred">
+      <div class="row" style="margin-bottom:16px">
+        <p class="hint" style="margin:0">Кредиты и рассрочки: сколько осталось, когда платить, сколько уже выплачено.</p>
+        <div class="spacer"></div>
+        <button class="btn" id="cred-add">+ Кредит</button>
+      </div>
+      <div class="grid g2" id="cred-list"></div>
+    </div>
+
+    <!-- debts -->
+    <div class="fsec" id="fsec-debts">
+      <div class="grid g2">
+        <div class="card"><h2>Я должна <button class="btn small" data-debt-add="me">+ Добавить</button></h2><div id="debt-me"></div></div>
+        <div class="card"><h2>Мне должны <button class="btn small" data-debt-add="them">+ Добавить</button></h2><div id="debt-them"></div></div>
       </div>
     </div>
   </section>
@@ -306,15 +372,6 @@ dialog::backdrop{background:rgba(75,47,59,.25);backdrop-filter:blur(3px)}
   <section class="view" id="v-settings">
     <div class="grid g2">
       <div class="card">
-        <h2>Валюта</h2>
-        <div class="row">
-          <input type="text" id="set-cur" list="curs" style="width:120px">
-          <datalist id="curs"><option value="сом"><option value="₽"><option value="₸"><option value="$"><option value="€"><option value="₴"></datalist>
-          <button class="btn small" id="set-cur-save">Сохранить</button>
-        </div>
-        <p class="hint">Символ, который показывается рядом с суммами.</p>
-      </div>
-      <div class="card">
         <h2>Резервная копия</h2>
         <p class="hint" style="margin-top:0">Все данные хранятся только в этом браузере на этом устройстве. Время от времени сохраняй копию в файл — так ничего не потеряется, и её можно загрузить на другом устройстве.</p>
         <div class="row">
@@ -324,12 +381,19 @@ dialog::backdrop{background:rgba(75,47,59,.25);backdrop-filter:blur(3px)}
       </div>
       <div class="card">
         <h2>Очистить всё</h2>
-        <p class="hint" style="margin-top:0">Удалит все задачи, сферы и операции из этого браузера. Отменить нельзя.</p>
+        <p class="hint" style="margin-top:0">Удалит все задачи, сферы, счета, кредиты, долги и накопления из этого браузера. Отменить нельзя.</p>
         <button class="btn ghost" id="reset">Удалить все данные</button>
       </div>
     </div>
   </section>
 </div>
+
+<datalist id="banks">
+  <option value="Мбанк"><option value="Optima Bank"><option value="Demir Bank"><option value="KICB"><option value="Бакай Банк">
+  <option value="Айыл Банк"><option value="РСК Банк"><option value="Элдик Банк"><option value="Керемет Банк"><option value="Банк Компаньон">
+  <option value="Капитал Банк"><option value="Дос-Кредобанк"><option value="Евразийский Сберегательный Банк"><option value="ФинкаБанк">
+  <option value="Халык Банк"><option value="О!Деньги"><option value="Balance.kg"><option value="Элсом"><option value="Наличные">
+</datalist>
 
 <!-- task dialog -->
 <dialog id="dlg-task">
@@ -337,15 +401,18 @@ dialog::backdrop{background:rgba(75,47,59,.25);backdrop-filter:blur(3px)}
     <h3>Редактировать задачу</h3>
     <label>Название</label><input type="text" id="dt-title" required>
     <label>Сфера</label><select id="dt-sphere"></select>
-    <div class="grid g2" style="gap:10px">
-      <div><label>Дедлайн</label><input type="date" id="dt-deadline"></div>
-      <div><label>Приоритет</label><select id="dt-prio"><option value="1">Низкий</option><option value="2">Средний</option><option value="3">Высокий</option></select></div>
+    <label class="daily-toggle" style="margin-top:12px;color:var(--text)"><input type="checkbox" id="dt-daily">🔁 Повторять каждый день</label>
+    <div id="dt-once">
+      <div class="grid g2" style="gap:10px">
+        <div><label>Дедлайн</label><input type="date" id="dt-deadline"></div>
+        <div><label>Приоритет</label><select id="dt-prio"><option value="1">Низкий</option><option value="2">Средний</option><option value="3">Высокий</option></select></div>
+      </div>
+      <label>Прогресс: <b id="dt-pct">0%</b></label><input type="range" id="dt-progress" min="0" max="100" step="5">
     </div>
-    <label>Прогресс: <b id="dt-pct">0%</b></label><input type="range" id="dt-progress" min="0" max="100" step="5">
     <label>Заметка</label><textarea id="dt-note" placeholder="Шаги, ссылки, мысли…"></textarea>
     <div class="acts">
       <button type="button" class="btn ghost" data-close>Отмена</button>
-      <button type="submit" class="btn" value="save">Сохранить</button>
+      <button type="submit" class="btn">Сохранить</button>
     </div>
   </form>
 </dialog>
@@ -362,7 +429,20 @@ dialog::backdrop{background:rgba(75,47,59,.25);backdrop-filter:blur(3px)}
     <label>Цвет</label><div class="colors" id="ds-colors"></div>
     <div class="acts">
       <button type="button" class="btn ghost" data-close>Отмена</button>
-      <button type="submit" class="btn" value="save">Сохранить</button>
+      <button type="submit" class="btn">Сохранить</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- generic form dialog -->
+<dialog id="dlg-form">
+  <form class="dlg" id="df-form">
+    <h3 id="df-h"></h3>
+    <div class="hint" id="df-sub"></div>
+    <div class="df-grid" id="df-fields"></div>
+    <div class="acts">
+      <button type="button" class="btn ghost" data-close>Отмена</button>
+      <button type="submit" class="btn" id="df-ok">Сохранить</button>
     </div>
   </form>
 </dialog>
@@ -374,130 +454,259 @@ dialog::backdrop{background:rgba(75,47,59,.25);backdrop-filter:blur(3px)}
 const KEY = 'lifeplanner.v1';
 const COLORS = ['#f5a7c2','#f7b9a6','#cdb8f4','#a9dcc9','#f8d48f','#a9c8f3','#f2a9da','#e9b7bb','#b9e2a5'];
 const CAT_COLORS = ['#ec82a8','#f5a7c2','#cdb8f4','#f7b9a6','#a9c8f3','#a9dcc9','#f8d48f','#e9b7bb','#d4a5c9','#c9c2b8'];
-const IN_CATS = ['Зарплата','Подработка','Фриланс','Подарок','Кэшбэк','Проценты','Продажа вещей','Другое'];
-const OUT_CATS = ['Продукты','Кафе и рестораны','Жильё','Коммуналка','Транспорт','Красота','Здоровье','Одежда','Развлечения','Образование','Подписки','Подарки','Связь и интернет','Накопления','Другое'];
+const IN_CATS = ['Зарплата','Аванс','Подработка','Фриланс','Подарок','Кэшбэк','Проценты по депозиту','Продажа вещей','Другое'];
+const OUT_CATS = ['Продукты','Кафе и рестораны','Жильё / аренда','Коммуналка','Транспорт','Такси','Красота','Здоровье','Одежда','Развлечения','Образование','Подписки','Подарки','Связь и интернет','Дети','Помощь родным','Другое'];
+const ACC_TYPES = ['Карта','Наличные','Депозит','Электронный кошелёк','Другое'];
+
+/* ключевые слова для автоматического выбора сферы (начала слов) */
+const KW = [
+  { re: /здоров|спорт|тело/i, w: ['врач','стомат','зуб','анализ','спорт','трениров','зал','бег','пробеж','йог','вод','сон','спать','высып','витамин','таблет','лекар','больниц','клиник','шаг','растяж','фитнес','питани','диет','здоров','медитац','бассейн','плава','зарядк','прогулк','пилатес','кардио','давлен','терапевт','гинеколог','окулист','прививк','калори'] },
+  { re: /работ|карьер|бизнес/i, w: ['работ','отчет','встреч','созвон','звонок','клиент','проект','презентац','дедлайн','резюме','собеседован','начальник','руковод','коллег','письм','почт','договор','офис','повышен','ваканси','бизнес','заказ','продаж','планерк','смет','таблиц','документ','командировк','портфолио','контент','пост'] },
+  { re: /финанс|деньг/i, w: ['оплат','заплат','кредит','долг','налог','бюджет','накоп','сбереж','банк','счет','коммунал','инвест','деньг','вклад','депозит','перевест','перевод','расход','доход','ипотек','рассрочк','займ','копи','отложить'] },
+  { re: /развит|учеб|обуч|рост/i, w: ['книг','читат','прочит','почитат','курс','урок','англ','язык','учит','выучит','изуч','лекци','подкаст','вебинар','навык','обучен','экзамен','сертиф','программир','тренинг','дневник','чтени','университет','конспект','домашк','стать','аффирмац','рефлекс'] },
+  { re: /отношен|семь|друз|любов/i, w: ['мам','пап','сестр','брат','бабуш','дедуш','сем','муж','парн','друг','подруг','родител','ребен','дет','сын','доч','позвон','свидан','рожден','годовщ','гост','родн','любим','племян','тет','дяд','встретит'] },
+  { re: /дом|быт|хозяй/i, w: ['убор','убрат','помыт','мыт','стирк','постира','глад','приготов','готов','ремонт','продукт','магазин','покупк','купит','кухн','посуд','пылесос','цвет','полит','мусор','квартир','мебел','холодильник','порядок','разобрат','шкаф','балкон','окн','белье','счетчик'] },
+  { re: /красот|уход|внешн/i, w: ['маникюр','педикюр','ногт','волос','стрижк','окраш','космет','крем','маск','уход','бров','ресниц','макияж','салон','кож','массаж','эпиляц','депиляц','спа','парикмах','скраб','сыворот','пилинг','лиц'] },
+  { re: /отдых|хобб|путеш|досуг/i, w: ['отпуск','путешеств','поездк','билет','кино','фильм','сериал','концерт','рисоват','рисун','вязан','музык','гитар','игр','хобби','отдых','театр','выставк','музей','фото','танц','пикник','мор','гор','иссык','озер','поход','отель','пазл','рукодел'] },
+];
 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const today = () => new Date().toLocaleDateString('sv-SE');
+const iso = d => d.toLocaleDateString('sv-SE');
+const today = () => iso(new Date());
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
+const sum = (arr, f = x => x) => arr.reduce((a, x) => a + (+f(x) || 0), 0);
 
 function defaults() {
-  const sp = [
-    ['💗','Здоровье','Сон, спорт, питание'],
-    ['💼','Работа и карьера',''],
-    ['💰','Финансы','Подушка безопасности'],
-    ['📚','Саморазвитие','Книги, курсы, навыки'],
-    ['🤍','Отношения и семья',''],
-    ['🏡','Дом и быт',''],
-    ['🌸','Красота и уход',''],
-    ['✈️','Отдых и хобби',''],
-  ];
-  return {
-    spheres: sp.map((s, i) => ({ id: uid() + i, emoji: s[0], name: s[1], goal: s[2], color: COLORS[i % COLORS.length] })),
-    tasks: [], tx: [], settings: { currency: '₽' }
-  };
+  const sp = [['💗','Здоровье','Сон, спорт, питание'],['💼','Работа и карьера',''],['💰','Финансы','Подушка безопасности'],['📚','Саморазвитие','Книги, курсы, навыки'],['🤍','Отношения и семья',''],['🏡','Дом и быт',''],['🌸','Красота и уход',''],['✈️','Отдых и хобби','']];
+  return { spheres: sp.map((s, i) => ({ id: uid() + i, emoji: s[0], name: s[1], goal: s[2], color: COLORS[i % COLORS.length] })), tasks: [], tx: [], accounts: [], goals: [], credits: [], debts: [], settings: {} };
 }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || defaults(); } catch { S = defaults(); }
-S.spheres ||= []; S.tasks ||= []; S.tx ||= []; S.settings ||= { currency: '₽' };
+function migrate() {
+  for (const k of ['spheres','tasks','tx','accounts','goals','credits','debts']) if (!Array.isArray(S[k])) S[k] = [];
+  S.settings = { currency: 'сом' };
+  if (!S.accounts.length) S.accounts.push({ id: uid(), name: 'Наличные', bank: 'Наличные', type: 'Наличные', initial: 0 });
+  S.tx.forEach(x => { if (x.accountId === undefined) x.accountId = S.accounts[0].id; });
+  S.tasks.forEach(t => { t.doneDates ||= []; if (t.daily === undefined) t.daily = false; });
+  S.goals.forEach(g => { g.ops ||= []; });
+}
+migrate();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { console.warn('Не удалось сохранить', e); } };
 
-const ui = { view: 'overview', sphere: 'all', status: 'active', sort: 'deadline', month: today().slice(0, 7), ftype: 'out', editTask: null, editSphere: null, color: COLORS[0] };
+const ui = { sphere: 'all', status: 'active', sort: 'deadline', month: today().slice(0, 7), ftype: 'out', ftab: 'ops', editTask: null, editSphere: null, color: COLORS[0] };
 
-const money = n => (Math.round(n * 100) / 100).toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ' + S.settings.currency;
+const money = n => (Math.round((+n || 0) * 100) / 100).toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' сом';
 const sphereById = id => S.spheres.find(s => s.id === id);
+const accById = id => S.accounts.find(a => a.id === id);
 const fmtDate = d => new Date(d + 'T00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+const fmtDateY = d => new Date(d + 'T00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' });
 const monthName = m => { const [y, mo] = m.split('-').map(Number); return new Date(y, mo - 1, 1).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' }).replace(' г.', ''); };
 const shiftMonth = (m, k) => { const [y, mo] = m.split('-').map(Number); const d = new Date(y, mo - 1 + k, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
 const daysLeft = d => Math.round((new Date(d + 'T00:00') - new Date(today() + 'T00:00')) / 864e5);
 const avg = arr => arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
+const pct = (a, b) => b > 0 ? Math.max(0, Math.min(100, Math.round(a / b * 100))) : 0;
 
-function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2000); }
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
 
-function deadlineBadge(t) {
-  if (!t.deadline) return '';
-  const dl = daysLeft(t.deadline);
-  if (t.progress >= 100) return `<span class="badge">📅 ${fmtDate(t.deadline)}</span>`;
-  if (dl < 0) return `<span class="badge over">⏰ просрочено · ${fmtDate(t.deadline)}</span>`;
+/* ---------- расчёты ---------- */
+function accBalance(a) {
+  let b = +a.initial || 0;
+  for (const x of S.tx) {
+    if (x.type === 'in' && x.accountId === a.id) b += x.amount;
+    if (x.type === 'out' && x.accountId === a.id) b -= x.amount;
+    if (x.type === 'tr') { if (x.accountId === a.id) b -= x.amount; if (x.toAccountId === a.id) b += x.amount; }
+  }
+  for (const g of S.goals) for (const o of g.ops) if (o.accountId === a.id) b -= o.amount;
+  return b;
+}
+const goalSaved = g => (+g.initial || 0) + sum(g.ops, o => o.amount);
+const credPaid = c => (+c.paidBefore || 0) + sum(S.tx.filter(x => x.creditId === c.id), x => x.amount);
+const credLeft = c => Math.max(0, (+c.total || 0) - credPaid(c));
+const debtPaid = d => (+d.paidBefore || 0) + sum(S.tx.filter(x => x.repayDebtId === d.id), x => x.amount);
+const debtLeft = d => Math.max(0, (+d.amount || 0) - debtPaid(d));
+function totals() {
+  const acc = sum(S.accounts, accBalance), goals = sum(S.goals, goalSaved), cred = sum(S.credits, credLeft);
+  const iOwe = sum(S.debts.filter(d => d.dir === 'me'), debtLeft), owedMe = sum(S.debts.filter(d => d.dir === 'them'), debtLeft);
+  return { acc, goals, cred, iOwe, owedMe, net: acc + goals - cred - iOwe + owedMe };
+}
+function nextPay(day) {
+  const t = new Date(today() + 'T00:00');
+  const mk = (y, m) => new Date(y, m, Math.min(day, new Date(y, m + 1, 0).getDate()));
+  let d = mk(t.getFullYear(), t.getMonth());
+  if (d < t) d = mk(t.getFullYear(), t.getMonth() + 1);
+  return iso(d);
+}
+
+/* ---------- ежедневные задачи ---------- */
+const doneToday = t => t.doneDates.includes(today());
+function lastDays(n) { const r = []; const d = new Date(today() + 'T00:00'); for (let i = n - 1; i >= 0; i--) { const x = new Date(d); x.setDate(d.getDate() - i); r.push(x); } return r; }
+function streak(t) {
+  const d = new Date(today() + 'T00:00');
+  if (!t.doneDates.includes(iso(d))) d.setDate(d.getDate() - 1);
+  let n = 0; while (t.doneDates.includes(iso(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function rate7(t) {
+  const created = t.created ? iso(new Date(t.created)) : '0000';
+  const days = lastDays(7).map(iso).filter(d => d >= created);
+  return days.length ? pct(days.filter(d => t.doneDates.includes(d)).length, days.length) : 0;
+}
+const taskPct = t => t.daily ? rate7(t) : t.progress;
+
+/* ---------- автовыбор сферы ---------- */
+const norm = s => s.toLowerCase().replace(/ё/g, 'е');
+function stemsFor(sp) {
+  let w = [];
+  KW.forEach(k => { if (k.re.test(sp.name)) w = w.concat(k.w); });
+  norm(sp.name + ' ' + (sp.goal || '')).split(/[^a-zа-я]+/).filter(x => x.length >= 4).forEach(x => w.push(x.slice(0, 5)));
+  return w.map(norm);
+}
+function guessSphere(title) {
+  const words = norm(title).split(/[^a-zа-я0-9]+/).filter(Boolean);
+  if (!words.length) return null;
+  let best = null, bs = 0;
+  S.spheres.forEach(sp => {
+    const st = stemsFor(sp); let sc = 0;
+    words.forEach(w => { if (st.some(s => w.startsWith(s))) sc++; });
+    if (sc > bs) { bs = sc; best = sp; }
+  });
+  if (best) return best;
+  // учимся на прошлых задачах: похожие слова → та же сфера
+  const long = words.filter(w => w.length >= 4).map(w => w.slice(0, 5));
+  const counts = {};
+  S.tasks.forEach(t => { if (!t.sphereId || !sphereById(t.sphereId)) return; const tw = norm(t.title).split(/[^a-zа-я0-9]+/); if (long.some(s => tw.some(x => x.startsWith(s)))) counts[t.sphereId] = (counts[t.sphereId] || 0) + 1; });
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+  return top ? sphereById(top[0]) : null;
+}
+function updateAutoHint() {
+  const auto = $('#t-sphere').value === '__auto', title = $('#t-title').value.trim();
+  if (!auto) { $('#t-auto').textContent = ''; return; }
+  if (!title) { $('#t-auto').textContent = '🪄 Сфера определится сама по названию задачи'; return; }
+  const sp = guessSphere(title);
+  $('#t-auto').textContent = sp ? `🪄 Сфера: ${sp.emoji} ${sp.name}` : '🪄 Не поняла сферу — задача будет «без сферы» (можно выбрать вручную)';
+}
+
+/* ---------- бейджи ---------- */
+function deadlineBadge(d, done) {
+  if (!d) return '';
+  const dl = daysLeft(d);
+  if (done) return `<span class="badge">📅 ${fmtDate(d)}</span>`;
+  if (dl < 0) return `<span class="badge over">⏰ просрочено · ${fmtDate(d)}</span>`;
   if (dl === 0) return `<span class="badge soon">⏰ сегодня</span>`;
   if (dl === 1) return `<span class="badge soon">⏰ завтра</span>`;
   if (dl <= 3) return `<span class="badge soon">⏰ через ${dl} дн.</span>`;
-  return `<span class="badge">📅 ${fmtDate(t.deadline)}</span>`;
+  return `<span class="badge">📅 ${fmtDate(d)}</span>`;
 }
 const prioBadge = p => p == 3 ? '<span class="badge" style="background:#ffe1e7;color:#d8638d">🔥 важно</span>' : p == 1 ? '<span class="badge" style="color:#a3818f">низкий</span>' : '';
 const sphereBadge = sp => sp ? `<span class="badge" style="background:${sp.color}33">${esc(sp.emoji)} ${esc(sp.name)}</span>` : '<span class="badge">без сферы</span>';
 
-/* ---------- OVERVIEW ---------- */
+/* ---------- ОБЗОР ---------- */
 function renderOverview() {
   const h = new Date().getHours();
   $('#greet').textContent = h < 5 ? 'Доброй ночи 🌙' : h < 12 ? 'Доброе утро ☀️' : h < 18 ? 'Добрый день 🌷' : 'Добрый вечер 🌙';
   const d = new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   $('#today').textContent = d.charAt(0).toUpperCase() + d.slice(1);
 
-  const all = S.tasks, active = all.filter(t => t.progress < 100), done = all.length - active.length;
+  const all = S.tasks, once = all.filter(t => !t.daily), daily = all.filter(t => t.daily);
+  const active = once.filter(t => t.progress < 100);
   const over = active.filter(t => t.deadline && daysLeft(t.deadline) < 0);
-  $('#o-progress').textContent = avg(all.map(t => t.progress)) + '%';
-  $('#o-progress-sub').textContent = all.length ? `по ${all.length} задачам` : 'добавь первую задачу';
-  $('#o-active').textContent = active.length;
-  $('#o-done-sub').textContent = `выполнено: ${done}`;
+  $('#o-progress').textContent = avg(all.map(taskPct)) + '%';
+  $('#o-progress-sub').textContent = all.length ? `${active.length} в работе · ${once.length - active.length} готово` : 'добавь первую задачу';
+  const dd = daily.filter(doneToday).length;
+  $('#o-daily').textContent = `${dd}/${daily.length}`;
+  $('#o-daily').className = 'val' + (daily.length && dd === daily.length ? ' pos' : '');
+  $('#o-daily-sub').textContent = !daily.length ? 'нет ежедневных задач' : dd === daily.length ? 'всё сделано, умница! 💖' : `осталось ${daily.length - dd}`;
   $('#o-over').textContent = over.length;
   $('#o-over').className = 'val' + (over.length ? ' neg' : '');
-
-  const m = today().slice(0, 7), mt = S.tx.filter(x => x.date.startsWith(m));
-  const inc = mt.filter(x => x.type === 'in').reduce((a, x) => a + x.amount, 0);
-  const out = mt.filter(x => x.type === 'out').reduce((a, x) => a + x.amount, 0);
-  $('#o-balance').textContent = money(inc - out);
-  $('#o-balance').className = 'val ' + (inc - out >= 0 ? 'pos' : 'neg');
-  $('#o-balance-sub').textContent = `доход ${money(inc)} · расход ${money(out)}`;
-  $('#o-month').textContent = monthName(m);
+  const T = totals();
+  $('#o-net').textContent = money(T.net);
+  $('#o-net').className = 'val ' + (T.net >= 0 ? 'pos' : 'neg');
+  $('#o-net-sub').textContent = `на счетах ${money(T.acc)}`;
 
   $('#o-spheres').innerHTML = S.spheres.length ? S.spheres.map(sp => {
-    const ts = all.filter(t => t.sphereId === sp.id), p = avg(ts.map(t => t.progress)), a = ts.filter(t => t.progress < 100).length;
+    const ts = all.filter(t => t.sphereId === sp.id), p = avg(ts.map(taskPct)), a = ts.filter(t => !t.daily && t.progress < 100).length, dl = ts.filter(t => t.daily).length;
+    const info = ts.length ? `${p}% · ${a} в работе${dl ? ' · ' + dl + ' ежедн.' : ''}` : 'нет задач';
     return `<div class="sphere-row" data-go-sphere="${sp.id}">
       <div class="emo" style="background:${sp.color}40">${esc(sp.emoji)}</div>
-      <div class="info"><div class="name"><span>${esc(sp.name)}</span><small>${ts.length ? p + '% · ' + a + ' в работе' : 'нет задач'}</small></div>
+      <div class="info"><div class="name"><span>${esc(sp.name)}</span><small>${info}</small></div>
       <div class="bar"><i style="width:${p}%;background:linear-gradient(90deg,${sp.color},var(--p400))"></i></div></div></div>`;
   }).join('') : '<div class="empty">Добавь сферы во вкладке «Сферы»</div>';
 
-  const dl = active.filter(t => t.deadline).sort((a, b) => a.deadline.localeCompare(b.deadline)).slice(0, 6);
-  $('#o-deadlines').innerHTML = dl.length ? dl.map(t => `<div class="sphere-row" data-edit-task="${t.id}">
-      <div class="ring sm" style="--p:${t.progress}"><span>${t.progress}%</span></div>
-      <div class="info"><div style="font-weight:600;margin-bottom:5px">${esc(t.title)}</div><div class="tmeta" style="margin:0">${sphereBadge(sphereById(t.sphereId))}${deadlineBadge(t)}</div></div></div>`).join('')
-    : '<div class="empty">Нет задач с дедлайном ✨</div>';
+  $('#o-daily-date').textContent = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+  $('#o-daily-list').innerHTML = daily.length ? daily.map(t => {
+    const on = doneToday(t), st = streak(t);
+    return `<div class="sphere-row" style="cursor:default"><button class="check ${on ? 'on' : ''}" data-daily="${t.id}">${on ? '✓' : ''}</button>
+      <div class="info"><div style="font-weight:600;${on ? 'text-decoration:line-through;color:var(--muted)' : ''}">${esc(t.title)}</div>
+      <div class="tmeta" style="margin-top:4px">${sphereBadge(sphereById(t.sphereId))}${st ? `<span class="badge soon">🔥 ${st} дн. подряд</span>` : ''}</div></div></div>`;
+  }).join('') : '<div class="empty">Отметь у задачи «🔁 Каждый день» — и она будет здесь</div>';
 
-  const byCat = group(mt.filter(x => x.type === 'out')).slice(0, 4);
-  $('#o-fin').innerHTML = mt.length ? `
+  // ближайшее: дедлайны, платежи по кредитам, долги
+  const items = [];
+  active.filter(t => t.deadline).forEach(t => items.push({ date: t.deadline, html: `<div class="sphere-row" data-edit-task="${t.id}"><div class="ring sm" style="--p:${t.progress}"><span>${t.progress}%</span></div><div class="info"><div style="font-weight:600;margin-bottom:5px">${esc(t.title)}</div><div class="tmeta" style="margin:0">${sphereBadge(sphereById(t.sphereId))}${deadlineBadge(t.deadline)}</div></div></div>` }));
+  S.credits.filter(c => credLeft(c) > 0 && c.payDay).forEach(c => { const nd = nextPay(+c.payDay); if (daysLeft(nd) <= 14) items.push({ date: nd, html: `<div class="sphere-row" data-go-ftab="cred"><div class="emo" style="background:#ffe6ec">📄</div><div class="info"><div style="font-weight:600;margin-bottom:5px">Платёж: ${esc(c.name)} · ${money(Math.min(+c.monthly || 0, credLeft(c)) || credLeft(c))}</div><div class="tmeta" style="margin:0">${deadlineBadge(nd)}</div></div></div>` }); });
+  S.debts.filter(d => d.dir === 'me' && debtLeft(d) > 0 && d.due).forEach(d => items.push({ date: d.due, html: `<div class="sphere-row" data-go-ftab="debts"><div class="emo" style="background:#fff1dc">🤝</div><div class="info"><div style="font-weight:600;margin-bottom:5px">Вернуть долг: ${esc(d.person)} · ${money(debtLeft(d))}</div><div class="tmeta" style="margin:0">${deadlineBadge(d.due)}</div></div></div>` }));
+  items.sort((a, b) => a.date.localeCompare(b.date));
+  $('#o-deadlines').innerHTML = items.length ? items.slice(0, 7).map(i => i.html).join('') : '<div class="empty">Ничего срочного ✨</div>';
+
+  const m = today().slice(0, 7), mt = S.tx.filter(x => x.date.startsWith(m));
+  const inc = sum(mt.filter(x => x.type === 'in'), x => x.amount), out = sum(mt.filter(x => x.type === 'out'), x => x.amount);
+  $('#o-month').textContent = monthName(m);
+  const byCat = group(mt.filter(x => x.type === 'out')).slice(0, 3);
+  $('#o-fin').innerHTML = `
     <div class="row" style="justify-content:space-between;margin-bottom:12px">
       <div><div class="hint">Пришло</div><b class="pos">+${money(inc)}</b></div>
       <div><div class="hint">Ушло</div><b class="neg">−${money(out)}</b></div>
       <div><div class="hint">Осталось</div><b>${money(inc - out)}</b></div>
     </div>
-    ${byCat.length ? '<div class="hint" style="margin-bottom:8px">Больше всего трат:</div>' + byCat.map(([c, v]) => catRow(c, v, out, false)).join('') : ''}`
-    : '<div class="empty">В этом месяце операций пока нет.<br>Добавь их во вкладке «Финансы»</div>';
+    <div class="kv" style="margin:0 0 12px">
+      <div><span>На счетах</span><b>${money(T.acc)}</b></div><div><span>Накоплено</span><b class="pos">${money(T.goals)}</b></div>
+      <div><span>Кредиты</span><b class="neg">${money(T.cred)}</b></div><div><span>Я должна / мне должны</span><b>${money(T.iOwe)} / ${money(T.owedMe)}</b></div>
+    </div>
+    ${byCat.length ? '<div class="hint" style="margin-bottom:8px">Больше всего трат:</div>' + byCat.map(([c, v]) => catRow(c, v, out, false)).join('') : '<div class="hint">В этом месяце расходов пока нет.</div>'}`;
 }
 
-/* ---------- TASKS ---------- */
+/* ---------- ЗАДАЧИ ---------- */
+function sphereOpts(withAuto) {
+  return (withAuto ? '<option value="__auto">🪄 Авто (по названию)</option>' : '') + S.spheres.map(s => `<option value="${s.id}">${esc(s.emoji)} ${esc(s.name)}</option>`).join('') + '<option value="">Без сферы</option>';
+}
 function fillSphereSelects() {
-  const opts = S.spheres.map(s => `<option value="${s.id}">${esc(s.emoji)} ${esc(s.name)}</option>`).join('') + '<option value="">Без сферы</option>';
-  const cur = $('#t-sphere').value;
-  $('#t-sphere').innerHTML = opts;
-  if (ui.sphere !== 'all' && sphereById(ui.sphere)) $('#t-sphere').value = ui.sphere;
-  else if (cur !== undefined && [...$('#t-sphere').options].some(o => o.value === cur)) $('#t-sphere').value = cur;
-  $('#dt-sphere').innerHTML = opts;
+  const had = $('#t-sphere').options.length, cur = $('#t-sphere').value;
+  $('#t-sphere').innerHTML = sphereOpts(true);
+  if (had && [...$('#t-sphere').options].some(o => o.value === cur)) $('#t-sphere').value = cur; else $('#t-sphere').value = '__auto';
+  $('#dt-sphere').innerHTML = sphereOpts(false);
+}
+function weekDots(t) {
+  return '<div class="week">' + lastDays(7).map(d => {
+    const on = t.doneDates.includes(iso(d)), isT = iso(d) === today();
+    return `<span class="${isT ? 'today' : ''}"><i class="${on ? 'on' : ''}"></i>${isT ? 'сег' : d.toLocaleDateString('ru-RU', { weekday: 'short' })}</span>`;
+  }).join('') + '</div>';
 }
 function renderTasks() {
-  fillSphereSelects();
+  fillSphereSelects(); updateAutoHint();
   const chips = [{ id: 'all', label: 'Все сферы' }, ...S.spheres.map(s => ({ id: s.id, label: s.emoji + ' ' + s.name }))];
   $('#t-filter-sphere').innerHTML = chips.map(c => {
-    const n = S.tasks.filter(t => (c.id === 'all' || t.sphereId === c.id) && t.progress < 100).length;
+    const n = S.tasks.filter(t => (c.id === 'all' || t.sphereId === c.id) && (t.daily ? !doneToday(t) : t.progress < 100)).length;
     return `<button class="chip ${ui.sphere === c.id ? 'active' : ''}" data-chip="${c.id}">${esc(c.label)}${n ? ' · ' + n : ''}</button>`;
   }).join('');
   $$('#t-filter-status button').forEach(b => b.className = b.dataset.s === ui.status ? 'on-in' : '');
   $('#t-sort').value = ui.sort;
 
-  let list = S.tasks.filter(t => ui.sphere === 'all' || t.sphereId === ui.sphere);
+  const inSphere = t => ui.sphere === 'all' || t.sphereId === ui.sphere;
+  const daily = S.tasks.filter(t => t.daily && inSphere(t)).sort((a, b) => doneToday(a) - doneToday(b));
+  $('#t-daily-list').innerHTML = daily.length ? `<div class="section-title">🔁 Каждый день · ${daily.filter(doneToday).length} из ${daily.length} сегодня</div>` + daily.map(t => {
+    const on = doneToday(t), st = streak(t);
+    return `<div class="task ${on ? 'done' : ''}">
+      <button class="check" data-daily="${t.id}" title="Сделано сегодня">${on ? '✓' : ''}</button>
+      <div class="tmain"><div class="ttitle">${esc(t.title)}</div>${t.note ? `<div class="tnote">${esc(t.note)}</div>` : ''}
+        <div class="tmeta">${sphereBadge(sphereById(t.sphereId))}<span class="badge">🔁 каждый день</span>${st ? `<span class="badge soon">🔥 ${st} дн. подряд</span>` : ''}<span class="badge">за 7 дней: ${rate7(t)}%</span></div>
+        ${weekDots(t)}</div>
+      <div style="display:flex"><button class="icon-btn" data-edit-task="${t.id}" title="Редактировать">✎</button><button class="icon-btn" data-del-task="${t.id}" title="Удалить">✕</button></div>
+    </div>`;
+  }).join('') + '<div class="section-title" style="margin-top:18px">📝 Разовые задачи</div>' : '';
+
+  let list = S.tasks.filter(t => !t.daily && inSphere(t));
   if (ui.status === 'active') list = list.filter(t => t.progress < 100);
   if (ui.status === 'done') list = list.filter(t => t.progress >= 100);
   const sorters = {
@@ -513,29 +722,57 @@ function renderTasks() {
       <div class="tmain">
         <div class="ttitle">${esc(t.title)}</div>
         ${t.note ? `<div class="tnote">${esc(t.note)}</div>` : ''}
-        <div class="tmeta">${sphereBadge(sphereById(t.sphereId))}${deadlineBadge(t)}${prioBadge(t.prio)}</div>
+        <div class="tmeta">${sphereBadge(sphereById(t.sphereId))}${deadlineBadge(t.deadline, t.progress >= 100)}${prioBadge(t.prio)}</div>
         <div class="prog"><input type="range" min="0" max="100" step="5" value="${t.progress}" data-range="${t.id}" style="--v:${t.progress}%"><span class="pct">${t.progress}%</span></div>
       </div>
-      <div><button class="icon-btn" data-edit-task="${t.id}" title="Редактировать">✎</button><button class="icon-btn" data-del-task="${t.id}" title="Удалить">✕</button></div>
+      <div style="display:flex"><button class="icon-btn" data-edit-task="${t.id}" title="Редактировать">✎</button><button class="icon-btn" data-del-task="${t.id}" title="Удалить">✕</button></div>
     </div>`).join('')
-    : `<div class="empty">${ui.status === 'done' ? 'Пока нет выполненных задач' : 'Задач нет — можно добавить новую выше 🌷'}</div>`;
+    : `<div class="empty">${ui.status === 'done' ? 'Пока нет выполненных задач' : 'Разовых задач нет — можно добавить новую выше 🌷'}</div>`;
 }
 
-/* ---------- FINANCE ---------- */
+/* ---------- ФИНАНСЫ ---------- */
 function group(arr) {
   const m = {};
   arr.forEach(x => m[x.category] = (m[x.category] || 0) + x.amount);
   return Object.entries(m).sort((a, b) => b[1] - a[1]);
 }
 function catRow(c, v, total, isIn) {
-  const p = total ? Math.round(v / total * 100) : 0;
+  const p = pct(v, total);
   return `<div class="cat-row"><div class="top"><span>${esc(c)}</span><span>${money(v)} · ${p}%</span></div><div class="bar"><i class="${isIn ? 'in' : ''}" style="width:${p}%"></i></div></div>`;
 }
+function accOpts(allowNone, noneLabel = '— не через счёт —') {
+  return (allowNone ? `<option value="">${noneLabel}</option>` : '') + S.accounts.map(a => `<option value="${a.id}">${esc(a.bank && a.bank !== a.name ? a.bank + ' · ' : '')}${esc(a.name)} (${money(accBalance(a))})</option>`).join('');
+}
+const accOptList = allowNone => (allowNone ? [['', '— не через счёт —']] : []).concat(S.accounts.map(a => [a.id, (a.bank && a.bank !== a.name ? a.bank + ' · ' : '') + a.name + ' (' + money(accBalance(a)) + ')']));
+const accLabel = id => { const a = accById(id); return a ? (a.bank && a.bank !== a.name ? a.bank + ' · ' : '') + a.name : ''; };
+
 function renderFinance() {
+  const T = totals();
+  $('#fs-acc').textContent = money(T.acc);
+  $('#fs-acc-sub').textContent = `${S.accounts.length} ${plural(S.accounts.length, 'счёт', 'счёта', 'счетов')} в ${new Set(S.accounts.map(a => a.bank || a.name)).size} банк.`;
+  $('#fs-goals').textContent = money(T.goals);
+  $('#fs-goals-sub').textContent = S.goals.length ? `${S.goals.length} ${plural(S.goals.length, 'копилка', 'копилки', 'копилок')}` : 'пока нет копилок';
+  $('#fs-cred').textContent = money(T.cred);
+  const monthlyCred = sum(S.credits.filter(c => credLeft(c) > 0), c => c.monthly);
+  $('#fs-cred-sub').textContent = monthlyCred ? `платежи ${money(monthlyCred)} в месяц` : 'осталось выплатить';
+  $('#fs-debt').textContent = money(T.iOwe);
+  $('#fs-debt').className = 'val' + (T.iOwe ? ' neg' : '');
+  $('#fs-debt-sub').textContent = `я должна · мне должны ${money(T.owedMe)}`;
+  $('#fs-net').textContent = money(T.net);
+  $('#fs-net').className = 'val ' + (T.net >= 0 ? 'pos' : 'neg');
+
+  $$('#f-tabs [data-ftab]').forEach(b => b.classList.toggle('active', b.dataset.ftab === ui.ftab));
+  $$('.fsec').forEach(s => s.classList.toggle('active', s.id === 'fsec-' + ui.ftab));
+
+  renderOps(); renderAccounts(); renderGoals(); renderCredits(); renderDebts();
+}
+const plural = (n, a, b, c) => { n = Math.abs(n) % 100; const n1 = n % 10; return n > 10 && n < 20 ? c : n1 > 1 && n1 < 5 ? b : n1 === 1 ? a : c; };
+
+function renderOps() {
   $('#m-label').textContent = monthName(ui.month);
   const mt = S.tx.filter(x => x.date.startsWith(ui.month));
   const ins = mt.filter(x => x.type === 'in'), outs = mt.filter(x => x.type === 'out');
-  const inc = ins.reduce((a, x) => a + x.amount, 0), out = outs.reduce((a, x) => a + x.amount, 0);
+  const inc = sum(ins, x => x.amount), out = sum(outs, x => x.amount);
   $('#f-in').textContent = money(inc);
   $('#f-out').textContent = money(out);
   $('#f-bal').textContent = money(inc - out);
@@ -544,88 +781,278 @@ function renderFinance() {
 
   const src = group(ins);
   $('#f-sources').innerHTML = src.length ? src.map(([c, v]) => catRow(c, v, inc, true)).join('') : '<div class="empty">Доходов в этом месяце нет</div>';
-
   const sp = group(outs);
   if (sp.length) {
     let acc = 0;
     const stops = sp.map(([c, v], i) => { const from = acc; acc += v / out * 100; return `${CAT_COLORS[i % CAT_COLORS.length]} ${from}% ${acc}%`; });
     $('#f-spend').innerHTML = `<div class="donut-wrap"><div class="donut" style="background:conic-gradient(${stops.join(',')})"></div>
-      <div class="legend">${sp.map(([c, v], i) => `<div><i style="background:${CAT_COLORS[i % CAT_COLORS.length]}"></i>${esc(c)}<b>${money(v)} · ${Math.round(v / out * 100)}%</b></div>`).join('')}</div></div>`;
+      <div class="legend">${sp.map(([c, v], i) => `<div><i style="background:${CAT_COLORS[i % CAT_COLORS.length]}"></i>${esc(c)}<b>${money(v)} · ${pct(v, out)}%</b></div>`).join('')}</div></div>`;
   } else $('#f-spend').innerHTML = '<div class="empty">Расходов в этом месяце нет</div>';
 
   const months = [...Array(6)].map((_, i) => shiftMonth(ui.month, i - 5));
-  const data = months.map(m => {
-    const t = S.tx.filter(x => x.date.startsWith(m));
-    return { m, i: t.filter(x => x.type === 'in').reduce((a, x) => a + x.amount, 0), o: t.filter(x => x.type === 'out').reduce((a, x) => a + x.amount, 0) };
-  });
+  const data = months.map(m => { const t = S.tx.filter(x => x.date.startsWith(m)); return { m, i: sum(t.filter(x => x.type === 'in'), x => x.amount), o: sum(t.filter(x => x.type === 'out'), x => x.amount) }; });
   const max = Math.max(1, ...data.flatMap(d => [d.i, d.o]));
   $('#f-chart').innerHTML = data.map(d => {
     const [y, mo] = d.m.split('-').map(Number);
     const lbl = new Date(y, mo - 1, 1).toLocaleDateString('ru-RU', { month: 'short' }).replace('.', '');
-    return `<div class="col ${d.m === ui.month ? 'cur' : ''}"><div class="bars">
-      <i class="in" style="height:${d.i / max * 100}%" title="Доход: ${money(d.i)}"></i>
-      <i class="out" style="height:${d.o / max * 100}%" title="Расход: ${money(d.o)}"></i></div><small>${lbl}</small></div>`;
+    return `<div class="col ${d.m === ui.month ? 'cur' : ''}"><div class="bars"><i class="in" style="height:${d.i / max * 100}%" title="Доход: ${money(d.i)}"></i><i class="out" style="height:${d.o / max * 100}%" title="Расход: ${money(d.o)}"></i></div><small>${lbl}</small></div>`;
   }).join('');
 
-  const list = [...mt].sort((a, b) => b.date.localeCompare(a.date) || b.created - a.created);
+  const list = [...mt].sort((a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a.created || 0));
   $('#f-count').textContent = list.length ? list.length + ' шт.' : '';
-  $('#f-list').innerHTML = list.length ? list.map(x => `<div class="tx">
-    <div class="ic ${x.type}">${x.type === 'in' ? '+' : '−'}</div>
-    <div class="d"><b>${esc(x.category)}</b><small>${fmtDate(x.date)}${x.note ? ' · ' + esc(x.note) : ''}</small></div>
-    <div class="amt ${x.type === 'in' ? 'pos' : 'neg'}">${x.type === 'in' ? '+' : '−'}${money(x.amount)}</div>
-    <button class="icon-btn" data-del-tx="${x.id}" title="Удалить">✕</button></div>`).join('')
-    : '<div class="empty">Операций нет</div>';
+  $('#f-list').innerHTML = list.length ? list.map(x => {
+    const sign = x.type === 'in' ? '+' : x.type === 'out' ? '−' : '⇄';
+    const title = x.type === 'tr' ? `Перевод: ${esc(accLabel(x.accountId) || '?')} → ${esc(accLabel(x.toAccountId) || '?')}` : esc(x.category);
+    const sub = [fmtDate(x.date), x.type !== 'tr' && accLabel(x.accountId) ? esc(accLabel(x.accountId)) : '', x.note ? esc(x.note) : ''].filter(Boolean).join(' · ');
+    return `<div class="tx"><div class="ic ${x.type}">${sign}</div><div class="d"><b>${title}</b><small>${sub}</small></div>
+      <div class="amt ${x.type === 'in' ? 'pos' : x.type === 'out' ? 'neg' : ''}">${x.type === 'tr' ? '' : sign}${money(x.amount)}</div>
+      <button class="icon-btn" data-del-tx="${x.id}" title="Удалить">✕</button></div>`;
+  }).join('') : '<div class="empty">Операций нет</div>';
 
-  $$('#f-type button').forEach(b => b.className = b.dataset.t === ui.ftype ? (ui.ftype === 'in' ? 'on-in' : 'on-out') : '');
-  const used = [...new Set(S.tx.filter(x => x.type === ui.ftype).map(x => x.category))];
-  const base = ui.ftype === 'in' ? IN_CATS : OUT_CATS;
-  $('#f-cats').innerHTML = [...new Set([...used, ...base])].map(c => `<option value="${esc(c)}">`).join('');
-  $('#f-cat').placeholder = ui.ftype === 'in' ? 'Откуда (источник)' : 'Куда (категория)';
+  $$('#f-type button').forEach(b => b.className = b.dataset.t === ui.ftype ? 'on-' + ui.ftype : '');
+  const keepAcc = $('#f-acc').value, keepTo = $('#f-to').value;
+  $('#f-acc').innerHTML = accOpts(false); if (accById(keepAcc)) $('#f-acc').value = keepAcc;
+  $('#f-to').innerHTML = accOpts(false); if (accById(keepTo)) $('#f-to').value = keepTo; else if (S.accounts[1]) $('#f-to').value = S.accounts[1].id;
+  const isTr = ui.ftype === 'tr';
+  $('#f-cat').style.display = isTr ? 'none' : ''; $('#f-to').style.display = isTr ? '' : 'none';
+  $('#f-acc').title = isTr ? 'С какого счёта' : 'Счёт';
+  if (!isTr) {
+    const used = [...new Set(S.tx.filter(x => x.type === ui.ftype).map(x => x.category))];
+    $('#f-cats').innerHTML = [...new Set([...used, ...(ui.ftype === 'in' ? IN_CATS : OUT_CATS)])].map(c => `<option value="${esc(c)}">`).join('');
+    $('#f-cat').placeholder = ui.ftype === 'in' ? 'Откуда (источник)' : 'Куда (категория)';
+  }
 }
 
-/* ---------- SPHERES ---------- */
+const BANK_COLORS = ['#ec82a8','#cdb8f4','#f7b9a6','#a9c8f3','#a9dcc9','#f8d48f','#e9b7bb','#d4a5c9'];
+function renderAccounts() {
+  const banks = {};
+  S.accounts.forEach(a => { const b = a.bank || 'Без банка'; (banks[b] ||= []).push(a); });
+  const names = Object.keys(banks);
+  $('#acc-list').innerHTML = names.length ? names.map((b, i) => {
+    const accs = banks[b], tot = sum(accs, accBalance);
+    return `<div class="card"><div class="bank-head"><div class="bank-ic" style="background:${BANK_COLORS[i % BANK_COLORS.length]}">${esc(b.trim().charAt(0).toUpperCase() || '₴')}</div>
+      <div style="flex:1"><b>${esc(b)}</b><div class="hint">${accs.length} ${plural(accs.length, 'счёт', 'счёта', 'счетов')}</div></div><div class="big-num ${tot < 0 ? 'neg' : ''}">${money(tot)}</div></div>
+      ${accs.map(a => { const bal = accBalance(a); return `<div class="item"><div class="head"><div class="t">${esc(a.name)}<small>${esc(a.type || '')}</small></div>
+        <div class="amt ${bal < 0 ? 'neg' : ''}">${money(bal)}</div>
+        <button class="icon-btn" data-acc-edit="${a.id}" title="Изменить">✎</button><button class="icon-btn" data-acc-del="${a.id}" title="Удалить">✕</button></div></div>`; }).join('')}</div>`;
+  }).join('') : '<div class="card empty">Счетов пока нет — добавь первый</div>';
+}
+function openAccount(id) {
+  const a = id ? accById(id) : null;
+  formDialog(a ? 'Изменить счёт' : 'Новый счёт', [
+    { k: 'bank', l: 'Банк', list: 'banks', v: a?.bank || '', ph: 'Например: Мбанк', req: true, half: true },
+    { k: 'type', l: 'Тип', t: 'select', opts: ACC_TYPES.map(x => [x, x]), v: a?.type || 'Карта', half: true },
+    { k: 'name', l: 'Название', v: a?.name || '', ph: 'Например: Зарплатная карта', req: true },
+    { k: 'initial', l: a ? 'Начальный остаток, сом' : 'Сколько сейчас на счёте, сом', t: 'number', v: a ? a.initial : '', ph: '0', note: 'Дальше баланс будет считаться сам по операциям' },
+  ], v => {
+    const data = { bank: v.bank, type: v.type, name: v.name, initial: +v.initial || 0 };
+    if (a) Object.assign(a, data); else S.accounts.push({ id: uid(), ...data });
+    toast('Счёт сохранён');
+  });
+}
+
+function renderGoals() {
+  $('#goal-list').innerHTML = S.goals.length ? S.goals.map(g => {
+    const s = goalSaved(g), t = +g.target || 0, p = pct(s, t);
+    let extra = '';
+    if (t && s < t && g.deadline) {
+      const dl = daysLeft(g.deadline), months = Math.max(1, Math.ceil(dl / 30.4));
+      extra = dl < 0 ? `<span class="badge over">срок прошёл</span>` : `<div class="hint">Откладывать ≈ <b>${money((t - s) / months)}</b> в месяц до ${fmtDateY(g.deadline)}</div>`;
+    }
+    return `<div class="card sphere-card">
+      <div class="acts"><button class="icon-btn" data-goal-edit="${g.id}">✎</button><button class="icon-btn" data-goal-del="${g.id}">✕</button></div>
+      <div class="top"><div class="emo" style="background:var(--p100)">${esc(g.emoji || '🐷')}</div><div style="min-width:0;padding-right:60px"><b>${esc(g.name)}</b><div class="hint">${t ? 'цель ' + money(t) : 'без цели — просто копилка'}</div></div></div>
+      <div class="row" style="margin-top:14px;gap:14px">${t ? `<div class="ring sm" style="--p:${p}"><span>${p}%</span></div>` : ''}
+        <div style="flex:1"><div class="big-num pos">${money(s)}</div>${t ? `<div class="bar" style="margin-top:6px"><i class="in" style="width:${p}%"></i></div><div class="hint" style="margin-top:4px">${s >= t ? '🎉 Цель достигнута!' : 'осталось ' + money(t - s)}</div>` : ''}</div></div>
+      <div style="margin-top:8px">${extra}</div>
+      <div class="card-acts"><button class="btn small" data-goal-op="${g.id}" data-sign="1">+ Пополнить</button><button class="btn ghost small" data-goal-op="${g.id}" data-sign="-1">− Снять</button></div>
+    </div>`;
+  }).join('') : '<div class="card empty">Копилок пока нет. Например: «Подушка безопасности», «Отпуск на Иссык-Куле», «Просто откладываю»</div>';
+}
+function openGoal(id) {
+  const g = id ? S.goals.find(x => x.id === id) : null;
+  formDialog(g ? 'Изменить накопление' : 'Новое накопление', [
+    { k: 'emoji', l: 'Эмодзи', v: g?.emoji || '🐷', half: true },
+    { k: 'name', l: 'Название', v: g?.name || '', ph: 'Например: Отпуск', req: true, half: true },
+    { k: 'target', l: 'Цель, сом (пусто — без цели)', t: 'number', v: g?.target || '', half: true },
+    { k: 'deadline', l: 'К какой дате (необязательно)', t: 'date', v: g?.deadline || '', half: true },
+    { k: 'initial', l: 'Уже накоплено, сом', t: 'number', v: g ? g.initial : '', ph: '0', note: 'Деньги, которые уже лежат в этой копилке' },
+  ], v => {
+    const data = { emoji: v.emoji || '🐷', name: v.name, target: +v.target || 0, deadline: v.deadline, initial: +v.initial || 0 };
+    if (g) Object.assign(g, data); else S.goals.push({ id: uid(), ops: [], ...data });
+    toast('Накопление сохранено');
+  });
+}
+function goalOp(id, sign) {
+  const g = S.goals.find(x => x.id === id);
+  formDialog(sign > 0 ? `Пополнить «${g.name}»` : `Снять из «${g.name}»`, [
+    { k: 'amount', l: 'Сумма, сом', t: 'number', req: true, half: true },
+    { k: 'date', l: 'Дата', t: 'date', v: today(), half: true },
+    { k: 'acc', l: sign > 0 ? 'С какого счёта взять' : 'На какой счёт вернуть', t: 'select', opts: accOptList(true), v: S.accounts[0]?.id || '' },
+  ], v => {
+    const a = +v.amount; if (!(a > 0)) { toast('Введи сумму больше нуля'); return false; }
+    if (sign < 0 && a > goalSaved(g)) { toast('В копилке столько нет'); return false; }
+    g.ops.push({ id: uid(), date: v.date || today(), amount: sign * a, accountId: v.acc });
+    toast(sign > 0 ? 'Копилка пополнена 🐷' : 'Деньги сняты');
+  }, sign > 0 ? 'Пополнить' : 'Снять');
+}
+
+function renderCredits() {
+  $('#cred-list').innerHTML = S.credits.length ? S.credits.map(c => {
+    const left = credLeft(c), paid = credPaid(c), p = pct(paid, +c.total), closed = left <= 0;
+    const nd = c.payDay && !closed ? nextPay(+c.payDay) : '';
+    return `<div class="card ${closed ? 'item closed' : ''}" style="${closed ? 'padding:18px' : ''}">
+      <div class="bank-head"><div class="bank-ic" style="background:var(--p400)">📄</div><div style="flex:1;min-width:0"><b>${esc(c.name)}</b><div class="hint">${esc(c.bank || '')}${c.rate ? ' · ' + c.rate + '% годовых' : ''}</div></div>
+        <button class="icon-btn" data-cred-edit="${c.id}">✎</button><button class="icon-btn" data-cred-del="${c.id}">✕</button></div>
+      <div class="row" style="margin-top:12px;gap:14px"><div class="ring sm" style="--p:${p}"><span>${p}%</span></div>
+        <div style="flex:1"><div class="hint">${closed ? 'Кредит закрыт 🎉' : 'Осталось выплатить'}</div><div class="big-num ${closed ? 'pos' : 'neg'}">${money(left)}</div><div class="bar" style="margin-top:6px"><i style="width:${p}%"></i></div></div></div>
+      <div class="kv"><div><span>Всего вернуть</span><b>${money(c.total)}</b></div><div><span>Уже выплачено</span><b>${money(paid)}</b></div>
+        <div><span>Ежемесячный платёж</span><b>${c.monthly ? money(c.monthly) : '—'}</b></div><div><span>Следующий платёж</span><b>${nd ? fmtDate(nd) + (daysLeft(nd) <= 3 ? ' ⏰' : '') : '—'}</b></div>
+        ${c.end ? `<div><span>Последний платёж</span><b>${fmtDateY(c.end)}</b></div>` : ''}</div>
+      ${closed ? '' : `<div class="card-acts"><button class="btn small" data-cred-pay="${c.id}">Внести платёж</button></div>`}
+    </div>`;
+  }).join('') : '<div class="card empty">Кредитов нет — и это прекрасно 💖</div>';
+}
+function openCredit(id) {
+  const c = id ? S.credits.find(x => x.id === id) : null;
+  formDialog(c ? 'Изменить кредит' : 'Новый кредит', [
+    { k: 'name', l: 'Название', v: c?.name || '', ph: 'Например: Кредит на телефон', req: true, half: true },
+    { k: 'bank', l: 'Банк', list: 'banks', v: c?.bank || '', half: true },
+    { k: 'total', l: 'Сколько всего нужно вернуть, сом', t: 'number', v: c?.total || '', req: true, half: true, note: 'с процентами' },
+    { k: 'paidBefore', l: 'Уже выплачено до этого, сом', t: 'number', v: c?.paidBefore || '', ph: '0', half: true },
+    { k: 'monthly', l: 'Платёж в месяц, сом', t: 'number', v: c?.monthly || '', half: true },
+    { k: 'payDay', l: 'День платежа (число месяца)', t: 'number', v: c?.payDay || '', ph: 'например 15', half: true },
+    { k: 'rate', l: 'Ставка, % годовых', t: 'number', v: c?.rate || '', half: true },
+    { k: 'end', l: 'Дата последнего платежа', t: 'date', v: c?.end || '', half: true },
+  ], v => {
+    const day = Math.round(+v.payDay || 0);
+    if (day && (day < 1 || day > 31)) { toast('День платежа — от 1 до 31'); return false; }
+    const data = { name: v.name, bank: v.bank, total: +v.total || 0, paidBefore: +v.paidBefore || 0, monthly: +v.monthly || 0, payDay: day || '', rate: +v.rate || 0, end: v.end };
+    if (c) Object.assign(c, data); else S.credits.push({ id: uid(), ...data });
+    toast('Кредит сохранён');
+  });
+}
+function payCredit(id) {
+  const c = S.credits.find(x => x.id === id), left = credLeft(c);
+  formDialog(`Платёж: ${c.name}`, [
+    { k: 'amount', l: 'Сумма, сом', t: 'number', v: Math.min(+c.monthly || left, left) || '', req: true, half: true },
+    { k: 'date', l: 'Дата', t: 'date', v: today(), half: true },
+    { k: 'acc', l: 'С какого счёта', t: 'select', opts: accOptList(true), v: S.accounts[0]?.id || '' },
+  ], v => {
+    const a = +v.amount; if (!(a > 0)) { toast('Введи сумму больше нуля'); return false; }
+    S.tx.push({ id: uid(), type: 'out', amount: a, category: 'Кредит', note: c.name, date: v.date || today(), accountId: v.acc, creditId: c.id, created: Date.now() });
+    toast(credLeft(c) <= 0 ? 'Кредит полностью выплачен! 🎉' : 'Платёж внесён');
+  }, 'Внести');
+}
+
+function renderDebts() {
+  const row = d => {
+    const left = debtLeft(d), paid = debtPaid(d), p = pct(paid, +d.amount), closed = left <= 0;
+    return `<div class="item ${closed ? 'closed' : ''}"><div class="head"><div class="t">${esc(d.person)}<small>${d.note ? esc(d.note) + ' · ' : ''}${closed ? 'закрыт ✓' : 'из ' + money(d.amount)}</small></div>
+      <div class="amt ${closed ? '' : d.dir === 'me' ? 'neg' : 'pos'}">${money(left)}</div>
+      <button class="icon-btn" data-debt-edit="${d.id}">✎</button><button class="icon-btn" data-debt-del="${d.id}">✕</button></div>
+      ${closed ? '' : `<div class="bar" style="margin:8px 0 6px"><i class="${d.dir === 'them' ? 'in' : ''}" style="width:${p}%"></i></div>
+      <div class="row" style="gap:6px">${deadlineBadge(d.due)}<div class="spacer"></div><button class="btn small ghost" data-debt-pay="${d.id}">${d.dir === 'me' ? 'Вернула часть / всё' : 'Мне вернули'}</button></div>`}</div>`;
+  };
+  for (const dir of ['me', 'them']) {
+    const list = S.debts.filter(d => d.dir === dir).sort((a, b) => (debtLeft(a) <= 0) - (debtLeft(b) <= 0) || (a.due || '9999').localeCompare(b.due || '9999'));
+    $('#debt-' + dir).innerHTML = list.length ? `<div class="hint">Итого: <b>${money(sum(list, debtLeft))}</b></div>` + list.map(row).join('') : `<div class="empty">${dir === 'me' ? 'Ты никому не должна 💖' : 'Тебе никто не должен'}</div>`;
+  }
+}
+function openDebt(dir, id) {
+  const d = id ? S.debts.find(x => x.id === id) : null;
+  dir = d ? d.dir : dir;
+  const fields = [
+    { k: 'person', l: dir === 'me' ? 'Кому я должна' : 'Кто мне должен', v: d?.person || '', req: true, half: true },
+    { k: 'amount', l: 'Сумма долга, сом', t: 'number', v: d?.amount || '', req: true, half: true },
+    { k: 'paidBefore', l: 'Уже вернули, сом', t: 'number', v: d?.paidBefore || '', ph: '0', half: true },
+    { k: 'due', l: 'Вернуть до', t: 'date', v: d?.due || '', half: true },
+    { k: 'note', l: 'Заметка', v: d?.note || '' },
+  ];
+  if (!d) fields.push({ k: 'acc', l: dir === 'me' ? 'Деньги пришли на счёт (необязательно)' : 'Деньги ушли со счёта (необязательно)', t: 'select', opts: accOptList(true), v: '', note: 'Если выбрать счёт — его баланс изменится' });
+  formDialog(d ? 'Изменить долг' : dir === 'me' ? 'Я взяла в долг' : 'Я дала в долг', fields, v => {
+    const data = { person: v.person, amount: +v.amount || 0, paidBefore: +v.paidBefore || 0, due: v.due, note: v.note };
+    if (d) Object.assign(d, data);
+    else {
+      const nd = { id: uid(), dir, ...data }; S.debts.push(nd);
+      if (v.acc) S.tx.push({ id: uid(), type: dir === 'me' ? 'in' : 'out', amount: data.amount - data.paidBefore, category: dir === 'me' ? 'Взяла в долг' : 'Дала в долг', note: data.person, date: today(), accountId: v.acc, openDebtId: nd.id, created: Date.now() });
+    }
+    toast('Долг сохранён');
+  });
+}
+function payDebt(id) {
+  const d = S.debts.find(x => x.id === id), left = debtLeft(d);
+  formDialog(d.dir === 'me' ? `Возврат долга: ${d.person}` : `${d.person} вернул(а) деньги`, [
+    { k: 'amount', l: 'Сумма, сом', t: 'number', v: left, req: true, half: true },
+    { k: 'date', l: 'Дата', t: 'date', v: today(), half: true },
+    { k: 'acc', l: d.dir === 'me' ? 'С какого счёта' : 'На какой счёт', t: 'select', opts: accOptList(true), v: S.accounts[0]?.id || '' },
+  ], v => {
+    const a = +v.amount; if (!(a > 0)) { toast('Введи сумму больше нуля'); return false; }
+    S.tx.push({ id: uid(), type: d.dir === 'me' ? 'out' : 'in', amount: Math.min(a, left), category: 'Возврат долга', note: d.person, date: v.date || today(), accountId: v.acc, repayDebtId: d.id, created: Date.now() });
+    toast(debtLeft(d) <= 0 ? 'Долг закрыт 🎉' : 'Записано');
+  }, 'Записать');
+}
+
+/* ---------- универсальное окно-форма ---------- */
+let dlgSave = null;
+function formDialog(title, fields, onSave, okLabel = 'Сохранить') {
+  $('#df-h').textContent = title; $('#df-sub').textContent = ''; $('#df-ok').textContent = okLabel;
+  $('#df-fields').innerHTML = fields.map(f => {
+    const id = 'df-' + f.k; let input;
+    if (f.t === 'select') input = `<select id="${id}">${f.opts.map(o => `<option value="${esc(o[0])}" ${String(o[0]) === String(f.v ?? '') ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
+    else input = `<input type="${f.t || 'text'}" id="${id}" value="${esc(f.v ?? '')}" ${f.req ? 'required' : ''} ${f.list ? `list="${f.list}"` : ''} ${f.t === 'number' ? 'step="any" min="0" inputmode="decimal"' : ''} placeholder="${esc(f.ph || '')}" autocomplete="off">`;
+    return `<div class="${f.half ? 'half' : ''}"><label for="${id}">${esc(f.l)}</label>${input}${f.note ? `<div class="note">${esc(f.note)}</div>` : ''}</div>`;
+  }).join('');
+  dlgSave = () => { const v = {}; fields.forEach(f => v[f.k] = $('#df-' + f.k).value.trim()); return onSave(v); };
+  $('#dlg-form').showModal();
+  setTimeout(() => $('#df-fields input:not([type=date]),#df-fields select')?.focus(), 30);
+}
+$('#df-form').addEventListener('submit', e => { e.preventDefault(); if (dlgSave && dlgSave() !== false) { $('#dlg-form').close(); commit(); } });
+
+/* ---------- СФЕРЫ ---------- */
 function renderSpheres() {
   $('#s-list').innerHTML = S.spheres.map(sp => {
-    const ts = S.tasks.filter(t => t.sphereId === sp.id), p = avg(ts.map(t => t.progress));
-    const a = ts.filter(t => t.progress < 100).length, d = ts.length - a;
+    const ts = S.tasks.filter(t => t.sphereId === sp.id), p = avg(ts.map(taskPct));
+    const a = ts.filter(t => !t.daily && t.progress < 100).length, d = ts.filter(t => !t.daily && t.progress >= 100).length, dl = ts.filter(t => t.daily).length;
     return `<div class="card sphere-card" data-go-sphere="${sp.id}" style="cursor:pointer">
       <div class="acts"><button class="icon-btn" data-edit-sphere="${sp.id}" title="Изменить">✎</button><button class="icon-btn" data-del-sphere="${sp.id}" title="Удалить">✕</button></div>
-      <div class="top"><div class="emo" style="background:${sp.color}40">${esc(sp.emoji)}</div><div><b>${esc(sp.name)}</b><div class="hint">${ts.length ? `${a} в работе · ${d} готово` : 'нет задач'}</div></div></div>
+      <div class="top"><div class="emo" style="background:${sp.color}40">${esc(sp.emoji)}</div><div><b>${esc(sp.name)}</b><div class="hint">${ts.length ? `${a} в работе · ${d} готово${dl ? ' · ' + dl + ' ежедн.' : ''}` : 'нет задач'}</div></div></div>
       <div class="row" style="margin-top:14px;gap:14px"><div class="ring sm" style="--p:${p};--c:${sp.color}"><span>${p}%</span></div>
       <div style="flex:1"><div class="bar"><i style="width:${p}%;background:linear-gradient(90deg,${sp.color},var(--p400))"></i></div></div></div>
       <p class="goal">${sp.goal ? '🎯 ' + esc(sp.goal) : ''}</p></div>`;
   }).join('') || '<div class="card empty">Сфер пока нет</div>';
 }
 
-function renderAll() { renderOverview(); renderTasks(); renderFinance(); renderSpheres(); $('#set-cur').value = S.settings.currency; }
+function renderAll() { renderOverview(); renderTasks(); renderFinance(); renderSpheres(); }
 function commit() { save(); renderAll(); }
-
 function show(view) {
-  ui.view = view;
   $$('#nav button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
   $$('.view').forEach(v => v.classList.toggle('active', v.id === 'v-' + view));
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* ---------- EVENTS ---------- */
+/* ---------- СОБЫТИЯ ---------- */
 $('#nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.view); });
 
+$('#t-title').addEventListener('input', updateAutoHint);
+$('#t-sphere').addEventListener('change', updateAutoHint);
+$('#t-daily').addEventListener('change', e => { $('#t-deadline').disabled = e.target.checked; });
 $('#task-form').addEventListener('submit', e => {
   e.preventDefault();
   const title = $('#t-title').value.trim(); if (!title) return;
-  S.tasks.push({ id: uid(), title, sphereId: $('#t-sphere').value, deadline: $('#t-deadline').value, prio: +$('#t-prio').value, progress: 0, note: '', created: Date.now() });
+  let sphereId = $('#t-sphere').value, auto = '';
+  if (sphereId === '__auto') { const sp = guessSphere(title); sphereId = sp ? sp.id : ''; auto = sp ? ` → ${sp.emoji} ${sp.name}` : ''; }
+  const daily = $('#t-daily').checked;
+  S.tasks.push({ id: uid(), title, sphereId, deadline: daily ? '' : $('#t-deadline').value, prio: +$('#t-prio').value, progress: 0, note: '', daily, doneDates: [], created: Date.now() });
   $('#t-title').value = ''; $('#t-deadline').value = '';
   if (ui.status === 'done') ui.status = 'active';
-  commit(); toast('Задача добавлена 🌷'); $('#t-title').focus();
+  commit(); toast((daily ? 'Ежедневная задача добавлена 🔁' : 'Задача добавлена 🌷') + auto); $('#t-title').focus();
 });
 $('#t-filter-status').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ui.status = b.dataset.s; renderTasks(); } });
 $('#t-sort').addEventListener('change', e => { ui.sort = e.target.value; renderTasks(); });
 
 document.addEventListener('input', e => {
-  if (e.target.dataset.range) {
-    const v = +e.target.value; e.target.style.setProperty('--v', v + '%');
-    e.target.nextElementSibling.textContent = v + '%';
-  }
+  if (e.target.dataset.range) { const v = +e.target.value; e.target.style.setProperty('--v', v + '%'); e.target.nextElementSibling.textContent = v + '%'; }
   if (e.target.id === 'dt-progress') { $('#dt-pct').textContent = e.target.value + '%'; e.target.style.setProperty('--v', e.target.value + '%'); }
 });
 document.addEventListener('change', e => {
@@ -637,18 +1064,26 @@ document.addEventListener('change', e => {
 });
 
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-toggle],[data-edit-task],[data-del-task],[data-del-tx],[data-chip],[data-go-sphere],[data-edit-sphere],[data-del-sphere],[data-close]');
+  const el = e.target.closest('[data-toggle],[data-daily],[data-edit-task],[data-del-task],[data-del-tx],[data-chip],[data-go-sphere],[data-edit-sphere],[data-del-sphere],[data-close],[data-ftab],[data-go-ftab],[data-acc-edit],[data-acc-del],[data-goal-edit],[data-goal-del],[data-goal-op],[data-cred-edit],[data-cred-del],[data-cred-pay],[data-debt-add],[data-debt-edit],[data-debt-del],[data-debt-pay]');
   if (!el) return;
   const d = el.dataset;
   if (d.close !== undefined) { el.closest('dialog').close(); return; }
-  if (d.toggle) { const t = S.tasks.find(t => t.id === d.toggle); const was = t.progress; t.progress = t.progress >= 100 ? 0 : 100; commit(); if (!(was >= 100)) toast('Готово! Так держать 💖'); return; }
+  if (d.toggle) { const t = S.tasks.find(t => t.id === d.toggle); const was = t.progress; t.progress = t.progress >= 100 ? 0 : 100; commit(); if (was < 100) toast('Готово! Так держать 💖'); return; }
+  if (d.daily) {
+    const t = S.tasks.find(t => t.id === d.daily), td = today();
+    if (doneToday(t)) t.doneDates = t.doneDates.filter(x => x !== td);
+    else { t.doneDates.push(td); const st = streak(t); toast(st > 1 ? `🔥 ${st} дн. подряд!` : 'Сделано сегодня 💖'); }
+    commit(); return;
+  }
   if (d.editTask) { openTask(d.editTask); return; }
   if (d.delTask) { if (confirm('Удалить задачу?')) { S.tasks = S.tasks.filter(t => t.id !== d.delTask); commit(); } return; }
-  if (d.delTx) { if (confirm('Удалить операцию?')) { S.tx = S.tx.filter(x => x.id !== d.delTx); commit(); } return; }
+  if (d.delTx) {
+    if (!confirm('Удалить операцию?')) return;
+    S.tx = S.tx.filter(x => x.id !== d.delTx); commit(); return;
+  }
   if (d.chip) { ui.sphere = d.chip; renderTasks(); return; }
   if (d.editSphere) { e.stopPropagation(); openSphere(d.editSphere); return; }
   if (d.delSphere) {
-    e.stopPropagation();
     const sp = sphereById(d.delSphere), n = S.tasks.filter(t => t.sphereId === sp.id).length;
     if (confirm(`Удалить сферу «${sp.name}»?` + (n ? `\nЕё задачи (${n}) останутся, но будут «без сферы».` : ''))) {
       S.spheres = S.spheres.filter(s => s.id !== sp.id);
@@ -658,8 +1093,29 @@ document.addEventListener('click', e => {
     }
     return;
   }
-  if (d.goSphere) { ui.sphere = d.goSphere; ui.status = 'active'; renderTasks(); show('tasks'); }
+  if (d.goSphere) { ui.sphere = d.goSphere; ui.status = 'active'; renderTasks(); show('tasks'); return; }
+  if (d.ftab) { ui.ftab = d.ftab; renderFinance(); return; }
+  if (d.goFtab) { ui.ftab = d.goFtab; renderFinance(); show('finance'); return; }
+  if (d.accEdit) { openAccount(d.accEdit); return; }
+  if (d.accDel) {
+    const a = accById(d.accDel), n = S.tx.filter(x => x.accountId === a.id || x.toAccountId === a.id).length;
+    if (confirm(`Удалить счёт «${a.name}»?` + (n ? `\nОперации по нему (${n}) останутся в истории, но без счёта.` : ''))) { S.accounts = S.accounts.filter(x => x.id !== a.id); commit(); }
+    return;
+  }
+  if (d.goalEdit) { openGoal(d.goalEdit); return; }
+  if (d.goalDel) { const g = S.goals.find(x => x.id === d.goalDel); if (confirm(`Удалить накопление «${g.name}»?\nДеньги, снятые в него со счетов, вернутся на эти счета.`)) { S.goals = S.goals.filter(x => x.id !== g.id); commit(); } return; }
+  if (d.goalOp) { goalOp(d.goalOp, +d.sign); return; }
+  if (d.credEdit) { openCredit(d.credEdit); return; }
+  if (d.credDel) { const c = S.credits.find(x => x.id === d.credDel); if (confirm(`Удалить кредит «${c.name}»?\nПлатежи останутся в операциях как расходы.`)) { S.credits = S.credits.filter(x => x.id !== c.id); commit(); } return; }
+  if (d.credPay) { payCredit(d.credPay); return; }
+  if (d.debtAdd) { openDebt(d.debtAdd); return; }
+  if (d.debtEdit) { openDebt(null, d.debtEdit); return; }
+  if (d.debtDel) { const x = S.debts.find(y => y.id === d.debtDel); if (confirm(`Удалить долг «${x.person}»?`)) { S.debts = S.debts.filter(y => y.id !== x.id); commit(); } return; }
+  if (d.debtPay) { payDebt(d.debtPay); return; }
 });
+$('#acc-add').addEventListener('click', () => openAccount());
+$('#goal-add').addEventListener('click', () => openGoal());
+$('#cred-add').addEventListener('click', () => openCredit());
 
 function openTask(id) {
   const t = S.tasks.find(t => t.id === id); if (!t) return;
@@ -667,11 +1123,14 @@ function openTask(id) {
   $('#dt-title').value = t.title; $('#dt-sphere').value = t.sphereId || ''; $('#dt-deadline').value = t.deadline || '';
   $('#dt-prio').value = t.prio; $('#dt-progress').value = t.progress; $('#dt-progress').style.setProperty('--v', t.progress + '%');
   $('#dt-pct').textContent = t.progress + '%'; $('#dt-note').value = t.note || '';
+  $('#dt-daily').checked = !!t.daily; $('#dt-once').style.display = t.daily ? 'none' : '';
   $('#dlg-task').showModal();
 }
+$('#dt-daily').addEventListener('change', e => { $('#dt-once').style.display = e.target.checked ? 'none' : ''; });
 $('#dt-form').addEventListener('submit', () => {
   const t = S.tasks.find(t => t.id === ui.editTask); if (!t) return;
-  Object.assign(t, { title: $('#dt-title').value.trim() || t.title, sphereId: $('#dt-sphere').value, deadline: $('#dt-deadline').value, prio: +$('#dt-prio').value, progress: +$('#dt-progress').value, note: $('#dt-note').value.trim() });
+  const daily = $('#dt-daily').checked;
+  Object.assign(t, { title: $('#dt-title').value.trim() || t.title, sphereId: $('#dt-sphere').value, deadline: daily ? '' : $('#dt-deadline').value, prio: +$('#dt-prio').value, progress: +$('#dt-progress').value, note: $('#dt-note').value.trim(), daily });
   commit(); toast('Сохранено');
 });
 
@@ -689,28 +1148,33 @@ $('#s-add').addEventListener('click', () => openSphere());
 $('#ds-form').addEventListener('submit', () => {
   const name = $('#ds-name').value.trim(); if (!name) return;
   const data = { emoji: $('#ds-emoji').value.trim() || '⭐', name, goal: $('#ds-goal').value.trim(), color: ui.color };
-  if (ui.editSphere) Object.assign(sphereById(ui.editSphere), data);
-  else S.spheres.push({ id: uid(), ...data });
+  if (ui.editSphere) Object.assign(sphereById(ui.editSphere), data); else S.spheres.push({ id: uid(), ...data });
   commit(); toast('Сфера сохранена');
 });
 
-$('#f-type').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ui.ftype = b.dataset.t; $('#f-cat').value = ''; renderFinance(); } });
+$('#f-type').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ui.ftype = b.dataset.t; $('#f-cat').value = ''; renderOps(); } });
 $('#fin-form').addEventListener('submit', e => {
   e.preventDefault();
   const amount = parseFloat($('#f-amount').value);
   if (!(amount > 0)) { toast('Введи сумму больше нуля'); return; }
-  const date = $('#f-date').value || today();
-  S.tx.push({ id: uid(), type: ui.ftype, amount, category: $('#f-cat').value.trim() || 'Другое', date, note: $('#f-note').value.trim(), created: Date.now() });
+  const date = $('#f-date').value || today(), acc = $('#f-acc').value;
+  if (!acc) { toast('Сначала добавь счёт'); return; }
+  if (ui.ftype === 'tr') {
+    const to = $('#f-to').value;
+    if (!to || to === acc) { toast('Выбери другой счёт для перевода'); return; }
+    S.tx.push({ id: uid(), type: 'tr', amount, accountId: acc, toAccountId: to, category: 'Перевод', date, note: $('#f-note').value.trim(), created: Date.now() });
+  } else {
+    S.tx.push({ id: uid(), type: ui.ftype, amount, category: $('#f-cat').value.trim() || 'Другое', accountId: acc, date, note: $('#f-note').value.trim(), created: Date.now() });
+  }
   ui.month = date.slice(0, 7);
   $('#f-amount').value = ''; $('#f-note').value = ''; $('#f-cat').value = '';
-  commit(); toast(ui.ftype === 'in' ? 'Доход добавлен 💸' : 'Расход добавлен');
+  commit(); toast(ui.ftype === 'in' ? 'Доход добавлен 💸' : ui.ftype === 'out' ? 'Расход добавлен' : 'Перевод записан');
   $('#f-amount').focus();
 });
-$('#m-prev').addEventListener('click', () => { ui.month = shiftMonth(ui.month, -1); renderFinance(); });
-$('#m-next').addEventListener('click', () => { ui.month = shiftMonth(ui.month, 1); renderFinance(); });
-$('#m-today').addEventListener('click', () => { ui.month = today().slice(0, 7); renderFinance(); });
+$('#m-prev').addEventListener('click', () => { ui.month = shiftMonth(ui.month, -1); renderOps(); });
+$('#m-next').addEventListener('click', () => { ui.month = shiftMonth(ui.month, 1); renderOps(); });
+$('#m-today').addEventListener('click', () => { ui.month = today().slice(0, 7); renderOps(); });
 
-$('#set-cur-save').addEventListener('click', () => { S.settings.currency = $('#set-cur').value.trim() || '₽'; commit(); toast('Валюта сохранена'); });
 $('#exp').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `planner-backup-${today()}.json`; a.click();
@@ -722,17 +1186,19 @@ $('#imp').addEventListener('change', async e => {
     const d = JSON.parse(await f.text());
     if (!Array.isArray(d.tasks) || !Array.isArray(d.spheres) || !Array.isArray(d.tx)) throw 0;
     if (!confirm('Заменить текущие данные данными из файла?')) return;
-    S = { spheres: d.spheres, tasks: d.tasks, tx: d.tx, settings: d.settings || { currency: '₽' } };
-    commit(); toast('Копия загружена');
+    S = d; migrate(); commit(); toast('Копия загружена');
   } catch { toast('Не получилось прочитать файл'); }
   e.target.value = '';
 });
 $('#reset').addEventListener('click', () => {
-  if (confirm('Точно удалить ВСЕ данные? Это нельзя отменить.')) { S = defaults(); commit(); toast('Данные очищены'); }
+  if (confirm('Точно удалить ВСЕ данные? Это нельзя отменить.')) { S = defaults(); migrate(); commit(); toast('Данные очищены'); }
 });
 
 $('#f-date').value = today();
-renderAll();
+save(); renderAll();
+// если страница открыта через полночь — обновить «сегодня»
+let lastDay = today();
+setInterval(() => { if (today() !== lastDay) { lastDay = today(); renderAll(); } }, 60000);
 })();
 </script>
 </body>
